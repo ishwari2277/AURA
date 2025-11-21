@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Voice Extension",
+  "version": "1.3",
+  "description": "Continuous voice-based web accessibility with hands-free browsing",
+  "permissions": [
+    "tabs",
+    "scripting",
+    "activeTab",
+    "tts",
+    "storage",
+    "bookmarks"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    },
+    "default_title": "Voice Extension - Click to view status"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

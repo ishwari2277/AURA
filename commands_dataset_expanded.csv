@@ -1,1670 +1,443 @@
 command,intent
 scroll down,SCROLL_DOWN
-scroll down to scroll down,SCROLL_DOWN
-scroll down to scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down,SCROLL_DOWN
-scroll down to scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down .,SCROLL_DOWN
-scroll down to scroll down . scroll down to scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down .,SCROLL_DOWN
-scroll down to scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down . scroll down .,SCROLL_DOWN
 move the page down,SCROLL_DOWN
-move the page down .,SCROLL_DOWN
-move the page down the page,SCROLL_DOWN
-Move the page down .,SCROLL_DOWN
-move the page down :,SCROLL_DOWN
-Move the page down the page,SCROLL_DOWN
 go down,SCROLL_DOWN
-"Go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down",SCROLL_DOWN
-"Go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down",SCROLL_DOWN
-"Go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down .",SCROLL_DOWN
-"Go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down",SCROLL_DOWN
-"Go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down , go down !",SCROLL_DOWN
 scroll the screen down,SCROLL_DOWN
-scroll down the screen to scroll down,SCROLL_DOWN
-Scroll the screen down,SCROLL_DOWN
-scroll down the screen to the left .,SCROLL_DOWN
-scroll down the screen to the left of the screen,SCROLL_DOWN
-scroll down the screen to the left,SCROLL_DOWN
 take me lower,SCROLL_DOWN
-Take me lower,SCROLL_DOWN
-Take me lower down,SCROLL_DOWN
-Take me down .,SCROLL_DOWN
-Take me to a lower level,SCROLL_DOWN
-Take me to the lower level,SCROLL_DOWN
 move down,SCROLL_DOWN
-"move down to the left , move down to the right , move down to the right , move down , move down , move down , move down , move down , move down , move down , move",SCROLL_DOWN
-"move down to the left , move down to the right , move down to the right , move down to the right , move down to the left , move down to the right , move down to the right , move",SCROLL_DOWN
-"move down to the left , move down to the right , move down to the left , move down to the right , move down to the right , move down to the right , move down to the right , move",SCROLL_DOWN
-"move down to the left , move down to the right , move down to the left , move down to the right , move down to the right , move down to the right , move down to the left , move",SCROLL_DOWN
-"move down to the left , move down to the right , move down to the right , move down to the left , move down to the right , move down to the right , move down , move down ,",SCROLL_DOWN
 page down,SCROLL_DOWN
-Page down,SCROLL_DOWN
-Page down .,SCROLL_DOWN
-Page down :,SCROLL_DOWN
-Page down.,SCROLL_DOWN
-Page down the page,SCROLL_DOWN
 slide down,SCROLL_DOWN
-Slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down,SCROLL_DOWN
-slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down,SCROLL_DOWN
-slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down,SCROLL_DOWN
-Slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down,SCROLL_DOWN
-Slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down slide down,SCROLL_DOWN
 go further down,SCROLL_DOWN
-go further down .,SCROLL_DOWN
-go further down the road,SCROLL_DOWN
-Go further down .,SCROLL_DOWN
-go further down the road.,SCROLL_DOWN
-go further down the road .,SCROLL_DOWN
 bring the page lower,SCROLL_DOWN
-Bring the page lower,SCROLL_DOWN
-Bring the page lower .,SCROLL_DOWN
-Bring the page lower down,SCROLL_DOWN
-Lower the page bring the page down,SCROLL_DOWN
-Bring the page down .,SCROLL_DOWN
 read this,READ_SECTION
-Read this:,READ_SECTION
-Read this .,READ_SECTION
-Read this :,READ_SECTION
-read this .,READ_SECTION
 read the page,READ_SECTION
-Read the page,READ_SECTION
-Read the page .,READ_SECTION
-Lest the page read,READ_SECTION
-Read the page :,READ_SECTION
-the page reads,READ_SECTION
 read aloud,READ_SECTION
-Read aloud,READ_SECTION
-Read aloud aloud,READ_SECTION
-Read aloud aloud aloud,READ_SECTION
-Read aloud read aloud,READ_SECTION
-Aloud read aloud,READ_SECTION
 read content,READ_SECTION
-Read content content,READ_SECTION
-Read content,READ_SECTION
-Read the content content,READ_SECTION
-Read content content .,READ_SECTION
-read content content,READ_SECTION
 start reading,READ_SECTION
-Start reading,READ_SECTION
-Start reading .,READ_SECTION
-Start reading!,READ_SECTION
-Start reading.,READ_SECTION
-Start reading :,READ_SECTION
-read what’s on screen,READ_SECTION
-Read what’s on the screen,READ_SECTION
-Read what’s on the screen .,READ_SECTION
-Read what is on the screen,READ_SECTION
-Read what is on the screen .,READ_SECTION
-read what’s on the screen,READ_SECTION
+read what's on screen,READ_SECTION
 speak this page,READ_SECTION
-This page speaks this page,READ_SECTION
-This page speak this page,READ_SECTION
-This page speaks,READ_SECTION
-This page speaks to this page,READ_SECTION
 narrate this,READ_SECTION
-Narrate this,READ_SECTION
-narrate this narrator,READ_SECTION
-narrate this .,READ_SECTION
 read text here,READ_SECTION
-Here you can read the text here,READ_SECTION
-Read the text here,READ_SECTION
-Read the text here .,READ_SECTION
-Here you can read the text here .,READ_SECTION
-Here read the text here,READ_SECTION
-tell me what’s written,READ_SECTION
-Tell me what’s written,READ_SECTION
-Tell me what is written,READ_SECTION
-Tell me what’s written .,READ_SECTION
-Tell me what’s written.,READ_SECTION
-Tell me what’s written?,READ_SECTION
+tell me what's written,READ_SECTION
+read page,READ_SECTION
+read it,READ_SECTION
+speak it,READ_SECTION
+tell me,READ_SECTION
+narrate page,READ_SECTION
+read now,READ_SECTION
+stop reading,STOP_READING
+stop,STOP_READING
+pause reading,STOP_READING
+halt reading,STOP_READING
+stop it,STOP_READING
+stop speaking,STOP_READING
+be quiet,STOP_READING
+silence,STOP_READING
+shut up,STOP_READING
+stop talking,STOP_READING
+pause,STOP_READING
+hold on,STOP_READING
+wait,STOP_READING
+stop now,STOP_READING
+quiet,STOP_READING
+resume reading,RESUME_READING
+continue reading,RESUME_READING
+keep reading,RESUME_READING
+go on,RESUME_READING
+continue,RESUME_READING
+resume,RESUME_READING
+carry on,RESUME_READING
+keep going,RESUME_READING
+start again,RESUME_READING
+play reading,RESUME_READING
+unpause,RESUME_READING
+continue it,RESUME_READING
+read more,RESUME_READING
+keep talking,RESUME_READING
+go ahead,RESUME_READING
 refresh,REFRESH_PAGE
-refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh,REFRESH_PAGE
-refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh,REFRESH_PAGE
-refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh,REFRESH_PAGE
-refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh,REFRESH_PAGE
-refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh refresh,REFRESH_PAGE
 reload page,REFRESH_PAGE
-Reload page,REFRESH_PAGE
-Page reload,REFRESH_PAGE
-Reload page page,REFRESH_PAGE
-reload page page,REFRESH_PAGE
-Reload page .,REFRESH_PAGE
 reload this tab,REFRESH_PAGE
-Reload this tab,REFRESH_PAGE
-Reload this tab .,REFRESH_PAGE
-reload this tab .,REFRESH_PAGE
-This tab reload .,REFRESH_PAGE
 refresh the site,REFRESH_PAGE
-Refresh the site,REFRESH_PAGE
-Refresh the site .,REFRESH_PAGE
-Refresh the site :,REFRESH_PAGE
-Refresh the website,REFRESH_PAGE
 reload now,REFRESH_PAGE
-Reload now,REFRESH_PAGE
-Now reload .,REFRESH_PAGE
-Reload now.,REFRESH_PAGE
-reload now .,REFRESH_PAGE
-Reload now!,REFRESH_PAGE
 restart the page,REFRESH_PAGE
-Restart the page,REFRESH_PAGE
-The page restarts,REFRESH_PAGE
-Restart the page .,REFRESH_PAGE
-Then restart the page,REFRESH_PAGE
-Start the page,REFRESH_PAGE
 update the page,REFRESH_PAGE
-Update the page,REFRESH_PAGE
-update the page page,REFRESH_PAGE
-Update the page .,REFRESH_PAGE
-Update the page :,REFRESH_PAGE
 reload browser,REFRESH_PAGE
-Reload the browser,REFRESH_PAGE
-Reload browser,REFRESH_PAGE
-Reload Browser,REFRESH_PAGE
-reload browser .,REFRESH_PAGE
-Reload your browser,REFRESH_PAGE
 refresh screen,REFRESH_PAGE
-Refresh screen,REFRESH_PAGE
-Refresh the screen,REFRESH_PAGE
-Refreshing screen,REFRESH_PAGE
-Refreshing the screen,REFRESH_PAGE
-Refresh screen -,REFRESH_PAGE
 refresh this site,REFRESH_PAGE
-Refresh this site,REFRESH_PAGE
-This site refreshes,REFRESH_PAGE
-This site refreshes .,REFRESH_PAGE
-This site will be refreshed .,REFRESH_PAGE
-This site refresh this site,REFRESH_PAGE
 open new tab,NEW_TAB
-Open a new tab,NEW_TAB
-New tab open,NEW_TAB
-Open new tab,NEW_TAB
-Open a new tab .,NEW_TAB
-New tab opens,NEW_TAB
 make a new tab,NEW_TAB
-Make a new tab,NEW_TAB
-Make a new tab tab,NEW_TAB
-make a new tab tab,NEW_TAB
-make a new tab .,NEW_TAB
 create new tab,NEW_TAB
-Create a new tab,NEW_TAB
-Create new tab,NEW_TAB
-Create a new tab tab,NEW_TAB
-Create a new tab :,NEW_TAB
-Create a new tab .,NEW_TAB
 start another tab,NEW_TAB
-Start another tab,NEW_TAB
-Start another tab tab,NEW_TAB
-Start another tab .,NEW_TAB
-Another tab start,NEW_TAB
 new tab please,NEW_TAB
-Please add a new tab .,NEW_TAB
-Please add a new tab to this page .,NEW_TAB
-Please add a new tab to the page .,NEW_TAB
-Please add a new tab to the site .,NEW_TAB
-Please create a new tab .,NEW_TAB
 add a tab,NEW_TAB
-Add a tab,NEW_TAB
-Add a tab to add,NEW_TAB
-Add a tab to add a tab,NEW_TAB
-Add a tab and add a tab,NEW_TAB
-Add a tab to the add tab,NEW_TAB
 launch a new tab,NEW_TAB
-launch a new tab tab,NEW_TAB
-launch a new tab .,NEW_TAB
-Launch a new tab,NEW_TAB
-launch a new tab :,NEW_TAB
 open fresh tab,NEW_TAB
-Open a fresh tab,NEW_TAB
-Open fresh tab,NEW_TAB
-Open the fresh tab,NEW_TAB
-Open the fresh tab tab,NEW_TAB
-Open a fresh tab .,NEW_TAB
 create another tab,NEW_TAB
-Create another tab,NEW_TAB
-Create another tab tab,NEW_TAB
-Create another tab .,NEW_TAB
-Create another tab :,NEW_TAB
 one more tab,NEW_TAB
-One more tab,NEW_TAB
-One more tab tab,NEW_TAB
-one more tab tab,NEW_TAB
-One more tab :,NEW_TAB
 close tab,CLOSE_TAB
-Close tab,CLOSE_TAB
-Close tab close,CLOSE_TAB
-Close tab close tab,CLOSE_TAB
-Close tab tab,CLOSE_TAB
-Close tab Close tab,CLOSE_TAB
 close this tab,CLOSE_TAB
-Close this tab,CLOSE_TAB
-Close this tab .,CLOSE_TAB
-Close this tab.,CLOSE_TAB
-Close this tab tab,CLOSE_TAB
-This tab closes,CLOSE_TAB
 shut this tab,CLOSE_TAB
-Shut this tab,CLOSE_TAB
-This tab has been shut down .,CLOSE_TAB
-This tab shuts down,CLOSE_TAB
-This tab is closed .,CLOSE_TAB
-Shut this tab .,CLOSE_TAB
 remove tab,CLOSE_TAB
-Remove Tab,CLOSE_TAB
-Tab remove remove,CLOSE_TAB
-Tab remove tab,CLOSE_TAB
-Remove tab Remove tab,CLOSE_TAB
-Tab Remove tab,CLOSE_TAB
 end tab,CLOSE_TAB
-End Tab,CLOSE_TAB
-Tab end tab,CLOSE_TAB
-End tab,CLOSE_TAB
-Tab end,CLOSE_TAB
-End Tab :,CLOSE_TAB
 kill this tab,CLOSE_TAB
-Kill this tab,CLOSE_TAB
-Kill this tab tab,CLOSE_TAB
-kill this tab tab,CLOSE_TAB
-Kill this tab .,CLOSE_TAB
 close the current tab,CLOSE_TAB
-Close the current tab tab,CLOSE_TAB
-Close the current tab,CLOSE_TAB
-Close the current tab .,CLOSE_TAB
-Close the current tab tab .,CLOSE_TAB
-Close the current tab Tab,CLOSE_TAB
 exit tab,CLOSE_TAB
-Tab exit,CLOSE_TAB
-Tab exit exit,CLOSE_TAB
-Tab exit tab,CLOSE_TAB
-Tab exit :,CLOSE_TAB
-Tab exit exit .,CLOSE_TAB
 shut it down,CLOSE_TAB
-Shut it down,CLOSE_TAB
-Shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down,CLOSE_TAB
-Shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down /,CLOSE_TAB
-Shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut it down / shut down /,CLOSE_TAB
 close browser tab,CLOSE_TAB
-Close the browser tab,CLOSE_TAB
-Close browser tab,CLOSE_TAB
-Close tab of the browser,CLOSE_TAB
-Close the tab of the browser,CLOSE_TAB
-Close tab browser tab,CLOSE_TAB
 next tab,NEXT_TAB
-Next tab,NEXT_TAB
-Next tab:,NEXT_TAB
-Next tab :,NEXT_TAB
-Next Tab,NEXT_TAB
-The next tab,NEXT_TAB
 go to next tab,NEXT_TAB
-Go to the next tab,NEXT_TAB
-go to the next tab,NEXT_TAB
-Go to next tab,NEXT_TAB
-Go to the next tab .,NEXT_TAB
-go to the next tab .,NEXT_TAB
 move to the right tab,NEXT_TAB
-Move to the right tab,NEXT_TAB
-move to the right tab .,NEXT_TAB
-move to the right tab tab,NEXT_TAB
-Move to the right tab tab,NEXT_TAB
 switch to next tab,NEXT_TAB
-Switch to the next tab,NEXT_TAB
-Switch to next tab,NEXT_TAB
-Switch to the next tab .,NEXT_TAB
 show next tab,NEXT_TAB
-Next tab show,NEXT_TAB
-Next tab to show,NEXT_TAB
-Next tab shows,NEXT_TAB
-Next tab will show,NEXT_TAB
 forward tab,NEXT_TAB
-Forward tab,NEXT_TAB
-Forward tab forward,NEXT_TAB
-Forward tab:,NEXT_TAB
-Forward tab :,NEXT_TAB
-Forward Tab,NEXT_TAB
 right tab,NEXT_TAB
-Right tab,NEXT_TAB
-Right Tab,NEXT_TAB
-Right tab tab,NEXT_TAB
-Tab right - Right - Tab,NEXT_TAB
-Right tab :,NEXT_TAB
 next please,NEXT_TAB
-"Next please, please :",NEXT_TAB
-Please follow the next .,NEXT_TAB
-"Next please, please .",NEXT_TAB
-"Next please, please:",NEXT_TAB
-Please next please .,NEXT_TAB
 change to next tab,NEXT_TAB
-Change to the next tab,NEXT_TAB
-Change to next tab,NEXT_TAB
-change to the next tab,NEXT_TAB
-Change to the next tab .,NEXT_TAB
 open next one,NEXT_TAB
-Next open one,NEXT_TAB
-Next one open one,NEXT_TAB
-Open next one,NEXT_TAB
-Open next one one,NEXT_TAB
-Next one open one .,NEXT_TAB
 previous tab,PREVIOUS_TAB
-Tab  Previous Tab,PREVIOUS_TAB
-Tab  Previous tab,PREVIOUS_TAB
-Tab - Previous tab,PREVIOUS_TAB
-Previous tab,PREVIOUS_TAB
 go back a tab,PREVIOUS_TAB
-Go back a tab,PREVIOUS_TAB
-go back a tab tab,PREVIOUS_TAB
-go back to a tab,PREVIOUS_TAB
-go back a tab .,PREVIOUS_TAB
 last tab,PREVIOUS_TAB
-The last tab,PREVIOUS_TAB
-Tab last tab,PREVIOUS_TAB
-Last tab,PREVIOUS_TAB
-The last tab is,PREVIOUS_TAB
-Tab - last tab,PREVIOUS_TAB
 left tab,PREVIOUS_TAB
-Tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left,PREVIOUS_TAB
-Tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab,PREVIOUS_TAB
-Tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab - tab left - tab left,PREVIOUS_TAB
-Tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab left - tab - tab left - tab left - tab left,PREVIOUS_TAB
 switch to previous tab,PREVIOUS_TAB
-Switch to the previous tab,PREVIOUS_TAB
-Switch to previous tab,PREVIOUS_TAB
-switch to the previous tab,PREVIOUS_TAB
-Shift to the previous tab,PREVIOUS_TAB
-Shift to previous tab,PREVIOUS_TAB
 go to earlier tab,PREVIOUS_TAB
-Go to earlier tab,PREVIOUS_TAB
-go to the earlier tab,PREVIOUS_TAB
-Go to the earlier tab .,PREVIOUS_TAB
-Go to earlier tab .,PREVIOUS_TAB
 back one tab,PREVIOUS_TAB
-Back one tab,PREVIOUS_TAB
-One tab back one,PREVIOUS_TAB
-One tab back one tab,PREVIOUS_TAB
-One tab back,PREVIOUS_TAB
-One tab back-to-back,PREVIOUS_TAB
 show last tab,PREVIOUS_TAB
-Show last tab,PREVIOUS_TAB
-Last tab show,PREVIOUS_TAB
-The last tab show,PREVIOUS_TAB
-The last tab to show,PREVIOUS_TAB
 move left tab,PREVIOUS_TAB
-Move left tab,PREVIOUS_TAB
-Move left tab tab,PREVIOUS_TAB
-Tab left move,PREVIOUS_TAB
-Move the left tab,PREVIOUS_TAB
-Move the left tab tab,PREVIOUS_TAB
 previous please,PREVIOUS_TAB
-Please do not refer to the previous page .,PREVIOUS_TAB
-"Please, if you are a previous please :",PREVIOUS_TAB
-"Please, if you are a previous please, please :",PREVIOUS_TAB
-Please do not refer to the previous paragraphs .,PREVIOUS_TAB
-"Please, if you are a previous , please, please .",PREVIOUS_TAB
 go back,GO_BACK
-Go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back,GO_BACK
-go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back,GO_BACK
-Go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back,GO_BACK
-go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back,GO_BACK
-go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to go back to Go back to go back,GO_BACK
 back page,GO_BACK
-Back page,GO_BACK
-Back Page,GO_BACK
-Page back,GO_BACK
-The back page,GO_BACK
 go to last page,GO_BACK
-go to the last page,GO_BACK
-Go to the last page,GO_BACK
-go to the last page .,GO_BACK
-Go to the last page .,GO_BACK
 return,GO_BACK
-Return,GO_BACK
-Return :,GO_BACK
-Return to the original :,GO_BACK
-Return to return,GO_BACK
-Returning to the original :,GO_BACK
 previous page,GO_BACK
-Previous page,GO_BACK
-Page previous,GO_BACK
-The previous page,GO_BACK
-Page preceding,GO_BACK
 take me back,GO_BACK
-Take me back,GO_BACK
-Take me back .,GO_BACK
-Take me back !,GO_BACK
-Take me back to :,GO_BACK
 back please,GO_BACK
-"Please, back please",GO_BACK
-"Please, please, back please",GO_BACK
-"Please, back please.",GO_BACK
-Please back please,GO_BACK
-Please back please.,GO_BACK
 navigate back,GO_BACK
-Navigate back,GO_BACK
-Navigate back to navigate,GO_BACK
-Navigate back to navigate back,GO_BACK
-Navigate backwards,GO_BACK
 go back one step,GO_BACK
-Go back one step,GO_BACK
-go back one step .,GO_BACK
-Go back one step .,GO_BACK
-go one step back,GO_BACK
 backtrack,GO_BACK
-Backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack,GO_BACK
-Backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack,GO_BACK
-Backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack,GO_BACK
-Backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack,GO_BACK
-Backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack backtrack,GO_BACK
 go forward,GO_FORWARD
-Go forward and go forward,GO_FORWARD
-go forward to go forward,GO_FORWARD
-go forward  Go forward,GO_FORWARD
-Go forward and go forward .,GO_FORWARD
-go forward to go forward to go forward,GO_FORWARD
 next page,GO_FORWARD
-Next page,GO_FORWARD
-,GO_FORWARD
 forward please,GO_FORWARD
-Please forward forward,GO_FORWARD
-Please forward forward if you would like to do so .,GO_FORWARD
-Please forward please,GO_FORWARD
-Please forward forward if you wish to do so .,GO_FORWARD
-Please forward forward if you would like to do so :,GO_FORWARD
 move ahead,GO_FORWARD
-move forward to move forward,GO_FORWARD
-move ahead .,GO_FORWARD
-"move ahead , move ahead",GO_FORWARD
-"move ahead , move ahead , move ahead",GO_FORWARD
 forward page,GO_FORWARD
-Forward page,GO_FORWARD
-Forward Page,GO_FORWARD
-Page forward,GO_FORWARD
-Forward page forward,GO_FORWARD
-The forward page,GO_FORWARD
 continue forward,GO_FORWARD
-Continue forward,GO_FORWARD
-Continue forward forward,GO_FORWARD
-Continue forward to continue,GO_FORWARD
-continue forward .,GO_FORWARD
 step forward,GO_FORWARD
-step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward,GO_FORWARD
-Step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward,GO_FORWARD
-step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward,GO_FORWARD
-step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward steps forward step forward step forward step forward step forward step forward step forward step forward,GO_FORWARD
-Step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward step forward steps forward,GO_FORWARD
 navigate ahead,GO_FORWARD
-Navigate ahead,GO_FORWARD
-Navigate ahead to navigate,GO_FORWARD
-Navigate ahead:,GO_FORWARD
-Navigate ahead .,GO_FORWARD
-Navigate ahead :,GO_FORWARD
 forward tab/page,GO_FORWARD
-Forward tab/page,GO_FORWARD
-Forward Tab/Page,GO_FORWARD
-Forward Tab/page,GO_FORWARD
-Forward tab/page :,GO_FORWARD
-Forward tab/page forward,GO_FORWARD
 move on,GO_FORWARD
-Move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on,GO_FORWARD
-move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on,GO_FORWARD
-Move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to,GO_FORWARD
-move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on move on,GO_FORWARD
-Move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on to move on,GO_FORWARD
 zoom in,ZOOM_IN
-Zoom in,ZOOM_IN
-Zoom in :,ZOOM_IN
-Zoom in -,ZOOM_IN
-Zooming in,ZOOM_IN
 enlarge page,ZOOM_IN
-Page enlarge,ZOOM_IN
-Page to enlarge,ZOOM_IN
-Page enlarge .,ZOOM_IN
-page to enlarge,ZOOM_IN
 make bigger,ZOOM_IN
-Make bigger,ZOOM_IN
-Make bigger :,ZOOM_IN
-Make bigger make bigger,ZOOM_IN
-Make bigger to make bigger,ZOOM_IN
-Make bigger to make .,ZOOM_IN
 increase zoom,ZOOM_IN
-Zoom to increase,ZOOM_IN
-Zoom increase,ZOOM_IN
-Zoom increase :,ZOOM_IN
-Zoom up to increase,ZOOM_IN
-Zoom to increase.,ZOOM_IN
 bigger screen,ZOOM_IN
-The bigger screen,ZOOM_IN
-A larger screen,ZOOM_IN
-Bigger Screen,ZOOM_IN
-Larger screen :,ZOOM_IN
-The bigger screen:,ZOOM_IN
 magnify,ZOOM_IN
-magnify magnify,ZOOM_IN
-magnify :,ZOOM_IN
-magnify:,ZOOM_IN
-magnify the magnify,ZOOM_IN
 zoom closer,ZOOM_IN
-Zoom closer,ZOOM_IN
-Zoom closer closer,ZOOM_IN
-Zoom closer .,ZOOM_IN
-Zoom closer.,ZOOM_IN
-Zoom closer to zoom,ZOOM_IN
 enlarge text,ZOOM_IN
-Enlarge text,ZOOM_IN
-Text to enlarge,ZOOM_IN
-enlarge the text,ZOOM_IN
-Enlarge the text,ZOOM_IN
 zoom more,ZOOM_IN
-Zoom more,ZOOM_IN
-Zoom more.,ZOOM_IN
-Zoom more .,ZOOM_IN
-Zoom more :,ZOOM_IN
 bigger please,ZOOM_IN
-"Please, please be bigger",ZOOM_IN
-Please get bigger please,ZOOM_IN
-Please make it bigger please.,ZOOM_IN
-"Please, please, larger please",ZOOM_IN
-Please make the bigger please :,ZOOM_IN
 zoom out,ZOOM_OUT
-Zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out,ZOOM_OUT
-Zoom out zoom in zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out,ZOOM_OUT
-Zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - Zoom out,ZOOM_OUT
-Zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out - zoom out -,ZOOM_OUT
-Zoom out zoom in zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom out zoom zoom out zoom,ZOOM_OUT
 shrink page,ZOOM_OUT
-Page shrink,ZOOM_OUT
-Page shrink page,ZOOM_OUT
-Page shrinks,ZOOM_OUT
-Page shrinking,ZOOM_OUT
-Page shrink Page,ZOOM_OUT
 make smaller,ZOOM_OUT
-Make smaller :,ZOOM_OUT
-Make smaller .,ZOOM_OUT
-Make smaller:,ZOOM_OUT
-Smaller to make,ZOOM_OUT
-Smaller to make .,ZOOM_OUT
 reduce zoom,ZOOM_OUT
-Reduce zoom,ZOOM_OUT
-Zoom reduce,ZOOM_OUT
-Zoom reduces,ZOOM_OUT
-Zoom reduce .,ZOOM_OUT
-Zoom reduce:,ZOOM_OUT
 smaller screen,ZOOM_OUT
-Smaller screen,ZOOM_OUT
-Screener is a smaller screen,ZOOM_OUT
-Screener is a smaller screen .,ZOOM_OUT
-The smaller screen,ZOOM_OUT
-Screener is a smaller screen size,ZOOM_OUT
 minimize view,ZOOM_OUT
-Minimize view,ZOOM_OUT
-View minimized,ZOOM_OUT
-Minimize the view,ZOOM_OUT
-Maximize view,ZOOM_OUT
-Maximize the view,ZOOM_OUT
 zoom back,ZOOM_OUT
-Zoom back,ZOOM_OUT
-Zoom back to zoom back,ZOOM_OUT
-Zoom back to back,ZOOM_OUT
-Zoom back to zoom,ZOOM_OUT
-Zoom back .,ZOOM_OUT
 reduce size,ZOOM_OUT
-Reduce size to reduce,ZOOM_OUT
-Reduce size,ZOOM_OUT
-Reduce size by :,ZOOM_OUT
-Reduce size :,ZOOM_OUT
-Reduce size to reduce the size,ZOOM_OUT
 smaller text,ZOOM_OUT
-Smaller text,ZOOM_OUT
-Text is a smaller text,ZOOM_OUT
-The text is a smaller one .,ZOOM_OUT
-Text is a smaller version,ZOOM_OUT
-Text smaller,ZOOM_OUT
 zoom less,ZOOM_OUT
-Zoom less,ZOOM_OUT
-Zoom less :,ZOOM_OUT
-Zoom zoom less,ZOOM_OUT
-Zoom less:,ZOOM_OUT
 fullscreen,FULL_SCREEN
-Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen,FULL_SCREEN
-Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Full Screen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen,FULL_SCREEN
-Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Full Screen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen,FULL_SCREEN
-Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Full Screen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen,FULL_SCREEN
-Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Fullscreen Full Screen,FULL_SCREEN
 enter fullscreen,FULL_SCREEN
-Enter Fullscreen - Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter,FULL_SCREEN
-Enter Fullscreen - Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Full Screen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter,FULL_SCREEN
-Enter Fullscreen - Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Full Screen - Enter,FULL_SCREEN
-Enter Fullscreen - Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Full Screen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter,FULL_SCREEN
-Enter Fullscreen - Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Fullscreen - Enter Full Screen - Enter Fullscreen - Enter,FULL_SCREEN
 make it fullscreen,FULL_SCREEN
-Make it fullscreen,FULL_SCREEN
-Make it full-screen,FULL_SCREEN
-Make it fullscreen .,FULL_SCREEN
-make it fullscreen .,FULL_SCREEN
 maximize screen,FULL_SCREEN
-Maximize the screen,FULL_SCREEN
-Maximize screen size,FULL_SCREEN
-Maximize screen,FULL_SCREEN
-Maximize the screen size,FULL_SCREEN
-Maximize the screen .,FULL_SCREEN
 show full screen,FULL_SCREEN
-Show full screen full screen,FULL_SCREEN
-Full screen show,FULL_SCREEN
-Show Full Screen Full Screen,FULL_SCREEN
-Show full screen full screen .,FULL_SCREEN
-Show full screen.,FULL_SCREEN
 fullscreen mode,FULL_SCREEN
-Fullscreen mode,FULL_SCREEN
-Full-screen mode is available in full-screen mode .,FULL_SCREEN
-Full-screen mode is available in full-screen mode,FULL_SCREEN
-Full-screen mode is available in full screen mode .,FULL_SCREEN
-Full-screen mode is available in full screen mode,FULL_SCREEN
 go fullscreen,FULL_SCREEN
-Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen -,FULL_SCREEN
-Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Full Screen -,FULL_SCREEN
-Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Full Screen - Go Fullscreen -,FULL_SCREEN
-Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Full Screen - Go Fullscreen - Go Fullscreen -,FULL_SCREEN
-Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Fullscreen - Go Full Screen - Go Fullscreen - Go Fullscreen - Go Fullscreen -,FULL_SCREEN
 expand screen,FULL_SCREEN
-Expand screen screen,FULL_SCREEN
-Expand the screen,FULL_SCREEN
-Screen expand screen,FULL_SCREEN
-Expand screen :,FULL_SCREEN
-Expand screen .,FULL_SCREEN
 large screen,FULL_SCREEN
-Large screen,FULL_SCREEN
-Large screen screen,FULL_SCREEN
-Large screen :,FULL_SCREEN
-The large screen is,FULL_SCREEN
-A large screen is displayed on the screen .,FULL_SCREEN
 view fullscreen,FULL_SCREEN
-View Fullscreen Fullscreen,FULL_SCREEN
-View full screen fullscreen,FULL_SCREEN
-Fullscreen view Fullscreen,FULL_SCREEN
-View full screen full screen,FULL_SCREEN
-Fullscreen view Fullscreen view,FULL_SCREEN
 exit fullscreen,EXIT_FULL_SCREEN
-Exit fullscreen,EXIT_FULL_SCREEN
-Exit full screen,EXIT_FULL_SCREEN
-Exit Fullscreen Fullscreen,EXIT_FULL_SCREEN
-Fullscreen exit exit,EXIT_FULL_SCREEN
-Exit full-screen,EXIT_FULL_SCREEN
 leave fullscreen,EXIT_FULL_SCREEN
-Leave full screen fullscreen,EXIT_FULL_SCREEN
-Leave Fullscreen Fullscreen,EXIT_FULL_SCREEN
-Leave the full screen fullscreen,EXIT_FULL_SCREEN
-Leave fullscreen to the left,EXIT_FULL_SCREEN
-Leave fullscreen to fullscreen,EXIT_FULL_SCREEN
 normal screen,EXIT_FULL_SCREEN
-Normal screen,EXIT_FULL_SCREEN
-Normal screen is,EXIT_FULL_SCREEN
-Normal screen display,EXIT_FULL_SCREEN
-The normal screen is,EXIT_FULL_SCREEN
-Normal screen screen,EXIT_FULL_SCREEN
 minimize fullscreen,EXIT_FULL_SCREEN
-Minimize Fullscreen Fullscreen,EXIT_FULL_SCREEN
-Fullscreen Minimize,EXIT_FULL_SCREEN
-Fullscreen minimize Fullscreen,EXIT_FULL_SCREEN
-Fullscreen minimize Fullscreen minimize,EXIT_FULL_SCREEN
-Minimize Fullscreen - Fullscreen -,EXIT_FULL_SCREEN
 restore window,EXIT_FULL_SCREEN
-Restore window,EXIT_FULL_SCREEN
-restore window '',EXIT_FULL_SCREEN
 back to normal,EXIT_FULL_SCREEN
-Back to normal,EXIT_FULL_SCREEN
-Normal back to normal,EXIT_FULL_SCREEN
-Back to normal - back to normal -,EXIT_FULL_SCREEN
-Back to normal .,EXIT_FULL_SCREEN
-Back to normal.,EXIT_FULL_SCREEN
 shrink fullscreen,EXIT_FULL_SCREEN
-Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink -,EXIT_FULL_SCREEN
-Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Full Screen shrink -,EXIT_FULL_SCREEN
-Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Full Screen shrink - Fullscreen shrink -,EXIT_FULL_SCREEN
-Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink,EXIT_FULL_SCREEN
-Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Full Screen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink - Fullscreen shrink -,EXIT_FULL_SCREEN
 turn off fullscreen,EXIT_FULL_SCREEN
-Turn off fullscreen fullscreen,EXIT_FULL_SCREEN
-turn off fullscreen fullscreen,EXIT_FULL_SCREEN
-turn off full screen fullscreen,EXIT_FULL_SCREEN
-turn off full screen full screen,EXIT_FULL_SCREEN
-Turn off the fullscreen turn off,EXIT_FULL_SCREEN
 restore default size,EXIT_FULL_SCREEN
-Restore default size,EXIT_FULL_SCREEN
-Restore the default size,EXIT_FULL_SCREEN
-Restore default size of,EXIT_FULL_SCREEN
-Restore the default size .,EXIT_FULL_SCREEN
-Set default size to restore,EXIT_FULL_SCREEN
 out of fullscreen,EXIT_FULL_SCREEN
-Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of,EXIT_FULL_SCREEN
-Out of Fullscreen - Out of Fullscreen - Out of Full Screen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of,EXIT_FULL_SCREEN
-Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Full Screen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of,EXIT_FULL_SCREEN
-Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Full Screen - Out of Fullscreen - Out of Fullscreen - Out of,EXIT_FULL_SCREEN
-Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Fullscreen - Out of Full Screen - Out of,EXIT_FULL_SCREEN
 open Gmail,OPEN_GMAIL
-Open Gmail,OPEN_GMAIL
-Gmail open Gmail,OPEN_GMAIL
-open Gmail .,OPEN_GMAIL
-open Gmail Gmail,OPEN_GMAIL
 launch Gmail,OPEN_GMAIL
-launch Gmail to launch,OPEN_GMAIL
-Gmail launch Gmail,OPEN_GMAIL
-Launch Gmail to launch,OPEN_GMAIL
-Launch Gmail,OPEN_GMAIL
-Launch Gmail .,OPEN_GMAIL
 go to Gmail,OPEN_GMAIL
-Go to Gmail,OPEN_GMAIL
-Go to Gmail .,OPEN_GMAIL
-go to Gmail .,OPEN_GMAIL
-Go to Gmail.,OPEN_GMAIL
 start Gmail,OPEN_GMAIL
-Gmail start Gmail,OPEN_GMAIL
-Start Gmail,OPEN_GMAIL
-Gmail start up,OPEN_GMAIL
-Gmail start Gmail .,OPEN_GMAIL
-Gmail start .,OPEN_GMAIL
 open mail,OPEN_GMAIL
-Open mail,OPEN_GMAIL
-E-mail open :,OPEN_GMAIL
-E-mail open,OPEN_GMAIL
 check Gmail,OPEN_GMAIL
-Check Gmail .,OPEN_GMAIL
-Check Gmail,OPEN_GMAIL
-Check your Gmail .,OPEN_GMAIL
-Gmail check:,OPEN_GMAIL
-Check Gmail !,OPEN_GMAIL
 show Gmail,OPEN_GMAIL
-Show Gmail Gmail,OPEN_GMAIL
-Gmail show Gmail,OPEN_GMAIL
-Gmail shows up,OPEN_GMAIL
-Gmail show Gmail .,OPEN_GMAIL
-Gmail shows up to show,OPEN_GMAIL
 Gmail please,OPEN_GMAIL
-Please use Gmail .,OPEN_GMAIL
-Please do not use Gmail .,OPEN_GMAIL
-Please use Gmail if you have a Gmail account .,OPEN_GMAIL
-Please do not use Gmail.,OPEN_GMAIL
-Please contact Gmail for more information .,OPEN_GMAIL
 access Gmail,OPEN_GMAIL
-Access Gmail,OPEN_GMAIL
-Gmail access Gmail,OPEN_GMAIL
-Gmail access :,OPEN_GMAIL
-Access Gmail to access Gmail,OPEN_GMAIL
-Access Gmail to access,OPEN_GMAIL
 go Gmail,OPEN_GMAIL
-Go Gmail,OPEN_GMAIL
-Go Gmail .,OPEN_GMAIL
-Go Go Gmail,OPEN_GMAIL
 open YouTube,OPEN_YOUTUBE
-YouTube open,OPEN_YOUTUBE
-YouTube open :,OPEN_YOUTUBE
-YouTube opens up,OPEN_YOUTUBE
-YouTube Open YouTube,OPEN_YOUTUBE
-Open YouTube,OPEN_YOUTUBE
 launch YouTube,OPEN_YOUTUBE
-Launch YouTube,OPEN_YOUTUBE
-YouTube launch YouTube,OPEN_YOUTUBE
-YouTube launch launch,OPEN_YOUTUBE
-YouTube launch,OPEN_YOUTUBE
-YouTube to launch launch,OPEN_YOUTUBE
 go to YouTube,OPEN_YOUTUBE
-"go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube ,",OPEN_YOUTUBE
-"go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube .",OPEN_YOUTUBE
-Go to YouTube,OPEN_YOUTUBE
-"go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to YouTube , go to go to YouTube , go to YouTube , go to YouTube",OPEN_YOUTUBE
 start YouTube,OPEN_YOUTUBE
-YouTube start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start,OPEN_YOUTUBE
-YouTube start - YouTube - start - YouTube - start - YouTube - start - YouTube - start - YouTube - start - YouTube - start - YouTube - start - YouTube - start,OPEN_YOUTUBE
-YouTube start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - Start - YouTube,OPEN_YOUTUBE
-YouTube start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - Start - YouTube - Start - YouTube,OPEN_YOUTUBE
-YouTube start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - YouTube - Start - Start - YouTube - Start - YouTube - Start - YouTube,OPEN_YOUTUBE
 show YouTube,OPEN_YOUTUBE
-YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - Show - YouTube - Show - YouTube - Show,OPEN_YOUTUBE
-YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - Show - YouTube - Show - YouTube - Show - YouTube - Show,OPEN_YOUTUBE
-YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show,OPEN_YOUTUBE
-YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - Show,OPEN_YOUTUBE
-YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - YouTube - Show - Show - YouTube - Show - Show - YouTube,OPEN_YOUTUBE
 access YouTube,OPEN_YOUTUBE
-Access YouTube,OPEN_YOUTUBE
-Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube,OPEN_YOUTUBE
-YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube,OPEN_YOUTUBE
-Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access YouTube - Access,OPEN_YOUTUBE
 play YouTube,OPEN_YOUTUBE
-YouTube play,OPEN_YOUTUBE
-YouTube play YouTube,OPEN_YOUTUBE
-YouTube to play,OPEN_YOUTUBE
-YouTube play :,OPEN_YOUTUBE
-YouTube - Play,OPEN_YOUTUBE
 YouTube please,OPEN_YOUTUBE
-"Please, please, please, YouTube",OPEN_YOUTUBE
-"Please, please, YouTube",OPEN_YOUTUBE
-"Please, please watch YouTube .",OPEN_YOUTUBE
-"Please, please, YouTube .",OPEN_YOUTUBE
-"Please, please YouTube",OPEN_YOUTUBE
 bring up YouTube,OPEN_YOUTUBE
-Bring up YouTube,OPEN_YOUTUBE
-bring up YouTube .,OPEN_YOUTUBE
-bring up YouTube.,OPEN_YOUTUBE
-Bring Up YouTube,OPEN_YOUTUBE
 open videos,OPEN_YOUTUBE
-Videos are open to the public,OPEN_YOUTUBE
-Videos are open to the public .,OPEN_YOUTUBE
-Open videos are available .,OPEN_YOUTUBE
-Open videos are open,OPEN_YOUTUBE
-Videos are open to the public :,OPEN_YOUTUBE
 open Google,OPEN_GOOGLE
-Open Google,OPEN_GOOGLE
-Google open Google,OPEN_GOOGLE
-Google opens up,OPEN_GOOGLE
-Google is open to the public .,OPEN_GOOGLE
 launch Google,OPEN_GOOGLE
-Launch Google,OPEN_GOOGLE
-Google launch launch,OPEN_GOOGLE
-Google launch launch Google,OPEN_GOOGLE
-Google to launch launch,OPEN_GOOGLE
 go to Google,OPEN_GOOGLE
-Go to Google,OPEN_GOOGLE
-go to Google .,OPEN_GOOGLE
-Go to google .,OPEN_GOOGLE
-go to Google . Go to Google .,OPEN_GOOGLE
 start Google,OPEN_GOOGLE
-Google start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start,OPEN_GOOGLE
-Google start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start - Google Start,OPEN_GOOGLE
-Google start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Start - Google,OPEN_GOOGLE
-Google start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Google,OPEN_GOOGLE
-Google start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google - Start - Google,OPEN_GOOGLE
 search on Google,OPEN_GOOGLE
-Search on Google,OPEN_GOOGLE
-Google search on Google,OPEN_GOOGLE
-Google searches on Google,OPEN_GOOGLE
-Google search on Google .,OPEN_GOOGLE
 Google please,OPEN_GOOGLE
-"Google please, please.",OPEN_GOOGLE
-"Google please, please :",OPEN_GOOGLE
-"Google, please.",OPEN_GOOGLE
-"Google please, please .",OPEN_GOOGLE
-"Google please, please!",OPEN_GOOGLE
 bring up Google,OPEN_GOOGLE
-Bring up Google,OPEN_GOOGLE
-bring up Google .,OPEN_GOOGLE
-bring up Google.,OPEN_GOOGLE
-bring up Google :,OPEN_GOOGLE
 access Google,OPEN_GOOGLE
-Access Google,OPEN_GOOGLE
-Access to Google,OPEN_GOOGLE
-Access Google:,OPEN_GOOGLE
-Google access Google,OPEN_GOOGLE
 show Google,OPEN_GOOGLE
-Show Google,OPEN_GOOGLE
-Google will show up,OPEN_GOOGLE
-Google will show you the results,OPEN_GOOGLE
-Google will show you how to do this .,OPEN_GOOGLE
 open search,OPEN_GOOGLE
-Search open search,OPEN_GOOGLE
-open search :,OPEN_GOOGLE
-Open search will open,OPEN_GOOGLE
-Open search will open up,OPEN_GOOGLE
-Open search will open search,OPEN_GOOGLE
 open Facebook,OPEN_FACEBOOK
-Facebook open Facebook,OPEN_FACEBOOK
-Facebook is open to the public .,OPEN_FACEBOOK
-Facebook opens up,OPEN_FACEBOOK
-Facebook is open to the public,OPEN_FACEBOOK
-Facebook open :,OPEN_FACEBOOK
 launch Facebook,OPEN_FACEBOOK
-Facebook launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch,OPEN_FACEBOOK
-Facebook launch - Facebook - Launch - Facebook - Launch - Facebook - Launch - Facebook - Launch - Facebook - Launch - Facebook - Launch - Facebook - Launch - Facebook - Launch,OPEN_FACEBOOK
-Facebook launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook,OPEN_FACEBOOK
-Facebook launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook launch,OPEN_FACEBOOK
-Facebook launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch - Facebook Launch,OPEN_FACEBOOK
 go to Facebook,OPEN_FACEBOOK
-Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook -,OPEN_FACEBOOK
-Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook -,OPEN_FACEBOOK
-Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to facebook - Go to Facebook -,OPEN_FACEBOOK
-Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook -,OPEN_FACEBOOK
-Go to Facebook - Go to Facebook - Go to Facebook - Go to facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook - Go to Facebook -,OPEN_FACEBOOK
 start Facebook,OPEN_FACEBOOK
-Start Facebook,OPEN_FACEBOOK
-Facebook start up,OPEN_FACEBOOK
-Facebook start :,OPEN_FACEBOOK
-Facebook starts to start,OPEN_FACEBOOK
-Start Facebook .,OPEN_FACEBOOK
 show Facebook,OPEN_FACEBOOK
-Facebook show Facebook,OPEN_FACEBOOK
-Facebook Show Facebook,OPEN_FACEBOOK
-Facebook show Facebook show,OPEN_FACEBOOK
-Facebook show Facebook .,OPEN_FACEBOOK
-Facebook to show,OPEN_FACEBOOK
 access Facebook,OPEN_FACEBOOK
-Access Facebook,OPEN_FACEBOOK
-Facebook access :,OPEN_FACEBOOK
-Facebook access Facebook,OPEN_FACEBOOK
-Facebook access access :,OPEN_FACEBOOK
-Facebook access .,OPEN_FACEBOOK
 Facebook please,OPEN_FACEBOOK
-"Please, please, Facebook please.",OPEN_FACEBOOK
-"Please, Facebook please :",OPEN_FACEBOOK
-"Please, please, please visit Facebook .",OPEN_FACEBOOK
-"Please, please, Facebook please .",OPEN_FACEBOOK
-"Please, please, Facebook please :",OPEN_FACEBOOK
 open social,OPEN_FACEBOOK
-Social openness is open,OPEN_FACEBOOK
-Social openness is open :,OPEN_FACEBOOK
-Social openness:,OPEN_FACEBOOK
-Social openness is a social openness,OPEN_FACEBOOK
-Social openness :,OPEN_FACEBOOK
 bring up Facebook,OPEN_FACEBOOK
-Bring up Facebook,OPEN_FACEBOOK
-Bring up Facebook .,OPEN_FACEBOOK
-bring up Facebook.,OPEN_FACEBOOK
-Bring Up Facebook,OPEN_FACEBOOK
-Bring up Facebook!,OPEN_FACEBOOK
 check Facebook,OPEN_FACEBOOK
-Check Facebook :,OPEN_FACEBOOK
-Check Facebook .,OPEN_FACEBOOK
-Facebook check:,OPEN_FACEBOOK
-Facebook check out :,OPEN_FACEBOOK
-Facebook check out .,OPEN_FACEBOOK
 open Instagram,OPEN_INSTAGRAM
-Instagram open Instagram,OPEN_INSTAGRAM
-Instagram open,OPEN_INSTAGRAM
-Instagram open:,OPEN_INSTAGRAM
-Instagram open Instagram :,OPEN_INSTAGRAM
-Instagram open up,OPEN_INSTAGRAM
 launch Instagram,OPEN_INSTAGRAM
-Instagram launch launch,OPEN_INSTAGRAM
-Instagram launch Instagram,OPEN_INSTAGRAM
-Launch Instagram,OPEN_INSTAGRAM
-Instagram launch launch Instagram,OPEN_INSTAGRAM
-Instagram launch .,OPEN_INSTAGRAM
 go to Instagram,OPEN_INSTAGRAM
-go to Instagram .,OPEN_INSTAGRAM
-Go to Instagram .,OPEN_INSTAGRAM
-Instagram go to Instagram,OPEN_INSTAGRAM
-Instagram : go to Instagram :,OPEN_INSTAGRAM
 start Instagram,OPEN_INSTAGRAM
-Instagram start - Instagram - Instagram - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start,OPEN_INSTAGRAM
-Instagram start - Instagram - Start - Instagram - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram,OPEN_INSTAGRAM
-Instagram start - Instagram - Instagram - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Instagram - Start - Instagram,OPEN_INSTAGRAM
-Instagram start - Instagram - Start - Instagram - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start -,OPEN_INSTAGRAM
-Instagram start - Instagram - Start - Instagram - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Start - Instagram - Instagram - Start,OPEN_INSTAGRAM
 show Instagram,OPEN_INSTAGRAM
-Instagram show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show,OPEN_INSTAGRAM
-Instagram show - Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram - Show Instagram,OPEN_INSTAGRAM
-Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show - Instagram show,OPEN_INSTAGRAM
-Instagram show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Show - Instagram - Show - Instagram,OPEN_INSTAGRAM
-Instagram show - Instagram - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram - Show - Instagram,OPEN_INSTAGRAM
 access Instagram,OPEN_INSTAGRAM
-Instagram access Instagram,OPEN_INSTAGRAM
-Instagram access :,OPEN_INSTAGRAM
-Access Instagram,OPEN_INSTAGRAM
-Instagram access:,OPEN_INSTAGRAM
-Instagram to access,OPEN_INSTAGRAM
 Instagram please,OPEN_INSTAGRAM
-"Please, Instagram please!",OPEN_INSTAGRAM
-"Instagram please, please.",OPEN_INSTAGRAM
-"Please, please, please follow Instagram .",OPEN_INSTAGRAM
-"Please, please, please Instagram",OPEN_INSTAGRAM
-"Please, please, please, please Instagram",OPEN_INSTAGRAM
 check Instagram,OPEN_INSTAGRAM
-Check out Instagram,OPEN_INSTAGRAM
-Instagram: check it out!,OPEN_INSTAGRAM
-Check Instagram :,OPEN_INSTAGRAM
-Instagram: check it out,OPEN_INSTAGRAM
-Check Instagram!,OPEN_INSTAGRAM
 bring up Instagram,OPEN_INSTAGRAM
-bring up Instagram .,OPEN_INSTAGRAM
-bring up Instagram.,OPEN_INSTAGRAM
-bring up Instagram :,OPEN_INSTAGRAM
-Bring Up Instagram,OPEN_INSTAGRAM
 Insta open,OPEN_INSTAGRAM
-Insta open Insta,OPEN_INSTAGRAM
-Insta open Insta open,OPEN_INSTAGRAM
-Insta open Insta .,OPEN_INSTAGRAM
-Insta open - Insta - Open,OPEN_INSTAGRAM
-Insta open :,OPEN_INSTAGRAM
 open Twitter,OPEN_TWITTER
-Twitter open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open,OPEN_TWITTER
-Twitter open - Twitter - Open - Twitter - Open - Twitter - Open - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter,OPEN_TWITTER
-Twitter open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Open - Twitter - Open - Twitter - Open - Twitter,OPEN_TWITTER
-Twitter open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Open - Twitter,OPEN_TWITTER
-Twitter open - Twitter - Open - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter - Open - Twitter,OPEN_TWITTER
 launch Twitter,OPEN_TWITTER
-Twitter launch Twitter,OPEN_TWITTER
-Twitter launch launch Twitter,OPEN_TWITTER
-Launch Twitter,OPEN_TWITTER
-Twitter launch Launch Twitter,OPEN_TWITTER
 go to Twitter,OPEN_TWITTER
-"Go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter ,",OPEN_TWITTER
-"Go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to twitter ,",OPEN_TWITTER
-"Go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter .",OPEN_TWITTER
-"Go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to Twitter , go to twitter , go to Twitter , go to Twitter ,",OPEN_TWITTER
 start Twitter,OPEN_TWITTER
-Twitter start start,OPEN_TWITTER
-Twitter start-up,OPEN_TWITTER
-Twitter will start to start,OPEN_TWITTER
-Twitter will start .,OPEN_TWITTER
-Twitter will start to start .,OPEN_TWITTER
 show Twitter,OPEN_TWITTER
-Twitter - Show - Twitter - Show - Twitter - Show - Show - Twitter - Show - Show - Twitter - Show - Show - Twitter - Show - Show - Show,OPEN_TWITTER
-Twitter - Show - Twitter - Show - Twitter - Show - Show - Twitter - Show - Show - Show - Twitter - Show - Show - Twitter - Show - Show,OPEN_TWITTER
-Twitter - Show - Twitter - Show - Twitter - Show - Twitter - Show - Show - Show - Twitter - Show - Show - Twitter - Show - Show - Show,OPEN_TWITTER
-Twitter - Show - Twitter - Show - Twitter - Show - Show - Twitter - Show - Show - Twitter - Show - Show - Show - Show - Show - Show,OPEN_TWITTER
-Twitter - Show - Twitter - Show - Twitter - Show - Show - Twitter - Show - Show - Twitter - Show - Show - Twitter - Show - Show - Twitter,OPEN_TWITTER
 access Twitter,OPEN_TWITTER
-Access Twitter,OPEN_TWITTER
-Twitter access:,OPEN_TWITTER
-Twitter access Twitter,OPEN_TWITTER
-Access to Twitter,OPEN_TWITTER
 Twitter please,OPEN_TWITTER
-"Twitter, please.",OPEN_TWITTER
-"Please, please, Twitter .",OPEN_TWITTER
-"Please, please, Twitter please.",OPEN_TWITTER
-"Please, please, Twitter",OPEN_TWITTER
-"Please, please, please tweet Twitter",OPEN_TWITTER
 bring up Twitter,OPEN_TWITTER
-bring Twitter up .,OPEN_TWITTER
-bring Twitter up to date,OPEN_TWITTER
-bring Twitter up to date .,OPEN_TWITTER
-bring Twitter up :,OPEN_TWITTER
 check Twitter,OPEN_TWITTER
-Check Twitter .,OPEN_TWITTER
-Twitter : check out,OPEN_TWITTER
-Twitter : check out .,OPEN_TWITTER
-Twitter : check .,OPEN_TWITTER
-Twitter: check out,OPEN_TWITTER
 open X,OPEN_TWITTER
-X open X,OPEN_TWITTER
-Open X X,OPEN_TWITTER
-Open X .,OPEN_TWITTER
-Open X :,OPEN_TWITTER
-Open X - X,OPEN_TWITTER
 open LinkedIn,OPEN_LINKEDIN
-LinkedIn open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open,OPEN_LINKEDIN
-LinkedIn open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn,OPEN_LINKEDIN
-LinkedIn open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - Open,OPEN_LINKEDIN
-LinkedIn open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - Open - LinkedIn - Open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn,OPEN_LINKEDIN
-LinkedIn open - Open - LinkedIn - Open - LinkedIn - Open - LinkedIn - Open - Open - LinkedIn - Open - Open - LinkedIn - Open - LinkedIn - Open - Open,OPEN_LINKEDIN
 launch LinkedIn,OPEN_LINKEDIN
-LinkedIn launch LinkedIn,OPEN_LINKEDIN
-LinkedIn launch launch,OPEN_LINKEDIN
-LinkedIn launch,OPEN_LINKEDIN
-LinkedIn launch :,OPEN_LINKEDIN
-LinkedIn launch .,OPEN_LINKEDIN
 go to LinkedIn,OPEN_LINKEDIN
-go to LinkedIn .,OPEN_LINKEDIN
-go to LinkedIn.,OPEN_LINKEDIN
-LinkedIn go to go to LinkedIn,OPEN_LINKEDIN
-LinkedIn go to LinkedIn .,OPEN_LINKEDIN
 start LinkedIn,OPEN_LINKEDIN
-LinkedIn start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start,OPEN_LINKEDIN
-LinkedIn start - LinkedIn - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn,OPEN_LINKEDIN
-LinkedIn start - LinkedIn - Start - LinkedIn - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn,OPEN_LINKEDIN
-LinkedIn start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - Start - LinkedIn - Start - LinkedIn,OPEN_LINKEDIN
-LinkedIn start - LinkedIn - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - LinkedIn - Start - Start,OPEN_LINKEDIN
 show LinkedIn,OPEN_LINKEDIN
-LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn,OPEN_LINKEDIN
-LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show,OPEN_LINKEDIN
-LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn,OPEN_LINKEDIN
-LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show LinkedIn - Show,OPEN_LINKEDIN
 access LinkedIn,OPEN_LINKEDIN
-Access LinkedIn,OPEN_LINKEDIN
-LinkedIn access :,OPEN_LINKEDIN
-LinkedIn access LinkedIn,OPEN_LINKEDIN
-LinkedIn access .,OPEN_LINKEDIN
-LinkedIn access,OPEN_LINKEDIN
 LinkedIn please,OPEN_LINKEDIN
-"LinkedIn, please.",OPEN_LINKEDIN
-"LinkedIn , please .",OPEN_LINKEDIN
-LinkedIn please.,OPEN_LINKEDIN
-"LinkedIn, please :",OPEN_LINKEDIN
-"LinkedIn , please :",OPEN_LINKEDIN
 bring up LinkedIn,OPEN_LINKEDIN
-Bring up LinkedIn,OPEN_LINKEDIN
-LinkedIn bring up .,OPEN_LINKEDIN
-bring LinkedIn up .,OPEN_LINKEDIN
-bring up LinkedIn.,OPEN_LINKEDIN
 check LinkedIn,OPEN_LINKEDIN
-LinkedIn check out,OPEN_LINKEDIN
-Check LinkedIn .,OPEN_LINKEDIN
-LinkedIn check out .,OPEN_LINKEDIN
-LinkedIn check :,OPEN_LINKEDIN
-LinkedIn check out :,OPEN_LINKEDIN
 open jobs site,OPEN_LINKEDIN
-Open jobs site,OPEN_LINKEDIN
-Open jobs site :,OPEN_LINKEDIN
-Open jobs site .,OPEN_LINKEDIN
-open jobs site open jobs site,OPEN_LINKEDIN
 open WhatsApp,OPEN_WHATSAPP_WEB
-WhatsApp open,OPEN_WHATSAPP_WEB
-WhatsApp open .,OPEN_WHATSAPP_WEB
-WhatsApp open :,OPEN_WHATSAPP_WEB
-WhatsApp open up,OPEN_WHATSAPP_WEB
-WhatsApp is open .,OPEN_WHATSAPP_WEB
 launch WhatsApp Web,OPEN_WHATSAPP_WEB
-Launch WhatsApp Web,OPEN_WHATSAPP_WEB
-Launch WhatsApp Web - Launch,OPEN_WHATSAPP_WEB
-Launch WhatsApp Web .,OPEN_WHATSAPP_WEB
-launch WhatsApp Web launch,OPEN_WHATSAPP_WEB
 go to WhatsApp,OPEN_WHATSAPP_WEB
-"go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp ,",OPEN_WHATSAPP_WEB
-"go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , go to WhatsApp ,",OPEN_WHATSAPP_WEB
-"go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , go to WhatsApp , Go to WhatsApp ,",OPEN_WHATSAPP_WEB
-"go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp , Go to WhatsApp ,",OPEN_WHATSAPP_WEB
 start WhatsApp,OPEN_WHATSAPP_WEB
-WhatsApp start up,OPEN_WHATSAPP_WEB
-Start WhatsApp,OPEN_WHATSAPP_WEB
-WhatsApp start,OPEN_WHATSAPP_WEB
-WhatsApp start up .,OPEN_WHATSAPP_WEB
-Start WhatsApp .,OPEN_WHATSAPP_WEB
 show WhatsApp,OPEN_WHATSAPP_WEB
-Show WhatsApp,OPEN_WHATSAPP_WEB
-WhatsApp to show,OPEN_WHATSAPP_WEB
-Show WhatsApp -,OPEN_WHATSAPP_WEB
-Show WhatsApp - Show,OPEN_WHATSAPP_WEB
-Show WhatsApp:,OPEN_WHATSAPP_WEB
 access WhatsApp Web,OPEN_WHATSAPP_WEB
-Access WhatsApp Web,OPEN_WHATSAPP_WEB
-Web access to WhatsApp,OPEN_WHATSAPP_WEB
-Access WhatsApp Web access,OPEN_WHATSAPP_WEB
-Web access WhatsApp access,OPEN_WHATSAPP_WEB
 WhatsApp please,OPEN_WHATSAPP_WEB
-Please use WhatsApp if you are a WhatsApp user .,OPEN_WHATSAPP_WEB
-Please use WhatsApp .,OPEN_WHATSAPP_WEB
-"Please, WhatsApp please.",OPEN_WHATSAPP_WEB
-Please use WhatsApp if you have not already .,OPEN_WHATSAPP_WEB
-Please use WhatsApp if you are a WhatsApp user :,OPEN_WHATSAPP_WEB
 check WhatsApp,OPEN_WHATSAPP_WEB
-WhatsApp check - WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp,OPEN_WHATSAPP_WEB
-Check WhatsApp - WhatsApp - WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp -,OPEN_WHATSAPP_WEB
-Check WhatsApp - WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp - Check WhatsApp,OPEN_WHATSAPP_WEB
-WhatsApp check - WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - check WhatsApp - Check WhatsApp - check WhatsApp,OPEN_WHATSAPP_WEB
 bring up WhatsApp,OPEN_WHATSAPP_WEB
-Bring up WhatsApp,OPEN_WHATSAPP_WEB
-Bring up WhatsApp .,OPEN_WHATSAPP_WEB
-bring up WhatsApp .,OPEN_WHATSAPP_WEB
-Bring Up WhatsApp,OPEN_WHATSAPP_WEB
 open chats,OPEN_WHATSAPP_WEB
-Open chats,OPEN_WHATSAPP_WEB
-open chats open chats,OPEN_WHATSAPP_WEB
-Open Chats,OPEN_WHATSAPP_WEB
-Chats open,OPEN_WHATSAPP_WEB
 open Google Drive,OPEN_DRIVE
-Open Google Drive,OPEN_DRIVE
-Google Drive open,OPEN_DRIVE
-open Google Drive .,OPEN_DRIVE
-Open Google Drive .,OPEN_DRIVE
 launch Drive,OPEN_DRIVE
-Launch Drive,OPEN_DRIVE
-launch drive drive,OPEN_DRIVE
-launch drive Drive,OPEN_DRIVE
-launch Drive Drive,OPEN_DRIVE
 go to Drive,OPEN_DRIVE
-Go to Drive,OPEN_DRIVE
-go to drive,OPEN_DRIVE
-Go to drive,OPEN_DRIVE
-Go to Drive .,OPEN_DRIVE
 start Drive,OPEN_DRIVE
-Start Drive,OPEN_DRIVE
-start drive,OPEN_DRIVE
-Start drive,OPEN_DRIVE
-Drive start,OPEN_DRIVE
 show Drive,OPEN_DRIVE
-Show Drive Drive,OPEN_DRIVE
-Drive show Drive,OPEN_DRIVE
-drive drive show drive,OPEN_DRIVE
-drive show,OPEN_DRIVE
 access Google Drive,OPEN_DRIVE
-Access Google Drive,OPEN_DRIVE
-access Google Drive .,OPEN_DRIVE
-Google Drive access,OPEN_DRIVE
-access the Google Drive,OPEN_DRIVE
 Drive please,OPEN_DRIVE
-Please drive please,OPEN_DRIVE
-Please drive please .,OPEN_DRIVE
-Please drive please.,OPEN_DRIVE
-Please drive please :,OPEN_DRIVE
-Please drive please!,OPEN_DRIVE
 bring up Drive,OPEN_DRIVE
-bring up drive,OPEN_DRIVE
-Bring up Drive,OPEN_DRIVE
-Bring up drive,OPEN_DRIVE
-bring up drive .,OPEN_DRIVE
 open storage,OPEN_DRIVE
-Open storage is a storage format that is open to the public .,OPEN_DRIVE
-Open storage :,OPEN_DRIVE
-Open storage is a storage concept that is open to the public .,OPEN_DRIVE
-Open storage is an open storage method,OPEN_DRIVE
-Open storage is a storage format that is open to the public,OPEN_DRIVE
 check Drive,OPEN_DRIVE
-Check Drive,OPEN_DRIVE
-Drive check Drive,OPEN_DRIVE
-Drive check Drive check,OPEN_DRIVE
-Drive check drive,OPEN_DRIVE
-Drive Check Drive,OPEN_DRIVE
 open Google Maps,OPEN_MAPS
-Open Google Maps,OPEN_MAPS
-Google Maps open,OPEN_MAPS
-open Google Maps .,OPEN_MAPS
-Open Google Maps .,OPEN_MAPS
 launch Maps,OPEN_MAPS
-Launch Maps,OPEN_MAPS
-Maps launch,OPEN_MAPS
-launch Maps .,OPEN_MAPS
-Maps launch .,OPEN_MAPS
 go to Maps,OPEN_MAPS
-Go to Maps,OPEN_MAPS
-Go to Maps .,OPEN_MAPS
-go to Maps .,OPEN_MAPS
-Go to Maps.,OPEN_MAPS
 start Maps,OPEN_MAPS
-Start Maps,OPEN_MAPS
-Maps start,OPEN_MAPS
-Maps start .,OPEN_MAPS
-Start Maps .,OPEN_MAPS
 show Maps,OPEN_MAPS
-Maps show,OPEN_MAPS
-Show Maps,OPEN_MAPS
-Maps to show,OPEN_MAPS
-Maps will show,OPEN_MAPS
-Maps are shown,OPEN_MAPS
 access Google Maps,OPEN_MAPS
-Access Google Maps,OPEN_MAPS
-Maps access Google Maps,OPEN_MAPS
-Access Google Maps .,OPEN_MAPS
-Google Maps access,OPEN_MAPS
 Maps please,OPEN_MAPS
-Maps please.,OPEN_MAPS
-Maps please .,OPEN_MAPS
-Maps please :,OPEN_MAPS
-Please see Maps .,OPEN_MAPS
 bring up Maps,OPEN_MAPS
-Bring up Maps,OPEN_MAPS
-bring up maps,OPEN_MAPS
-bring up Maps .,OPEN_MAPS
-Maps bring up,OPEN_MAPS
 open navigation,OPEN_MAPS
-Open navigation,OPEN_MAPS
-Open navigation navigation,OPEN_MAPS
-Open navigation :,OPEN_MAPS
-Open navigation .,OPEN_MAPS
 check Maps,OPEN_MAPS
-Check Maps,OPEN_MAPS
-Maps check,OPEN_MAPS
-Maps check .,OPEN_MAPS
-Check maps,OPEN_MAPS
-Maps check.,OPEN_MAPS
 open Calendar,OPEN_CALENDAR
-Calendar open,OPEN_CALENDAR
-Calendar open :,OPEN_CALENDAR
-Calendar open:,OPEN_CALENDAR
-Calendar open .,OPEN_CALENDAR
-Calendar open Calendar,OPEN_CALENDAR
 launch Calendar,OPEN_CALENDAR
-Launch Calendar,OPEN_CALENDAR
-Calendar launch,OPEN_CALENDAR
-Calendar launch :,OPEN_CALENDAR
-launch calendar launch,OPEN_CALENDAR
-Calendar launch .,OPEN_CALENDAR
 go to Calendar,OPEN_CALENDAR
-go to the calendar,OPEN_CALENDAR
-Go to Calendar,OPEN_CALENDAR
-Go to the calendar,OPEN_CALENDAR
-Go to the calendar .,OPEN_CALENDAR
 start Calendar,OPEN_CALENDAR
-Calendar start,OPEN_CALENDAR
-start the calendar,OPEN_CALENDAR
-Calendar start start,OPEN_CALENDAR
-Calendar to start,OPEN_CALENDAR
-Calendar start :,OPEN_CALENDAR
 show Calendar,OPEN_CALENDAR
-Calendar to show,OPEN_CALENDAR
-Calendar shows,OPEN_CALENDAR
-Calendar to show .,OPEN_CALENDAR
-Show calendar,OPEN_CALENDAR
-Calendar to show :,OPEN_CALENDAR
 access Calendar,OPEN_CALENDAR
-Access Calendar,OPEN_CALENDAR
-Access the calendar,OPEN_CALENDAR
-Calendar access,OPEN_CALENDAR
-Calendar access :,OPEN_CALENDAR
-Access the Calendar,OPEN_CALENDAR
 Calendar please,OPEN_CALENDAR
-Please refer to the calendar .,OPEN_CALENDAR
-Please refer to the calendar if you are unable to do so .,OPEN_CALENDAR
-Please refer to the calendar if you wish .,OPEN_CALENDAR
-Please refer to the calendar if you wish to do so .,OPEN_CALENDAR
-Please refer to the calendar if you are unable to do so :,OPEN_CALENDAR
 bring up Calendar,OPEN_CALENDAR
-bring up the calendar,OPEN_CALENDAR
-Bring up Calendar,OPEN_CALENDAR
-Bring up the calendar,OPEN_CALENDAR
-bring up calendar,OPEN_CALENDAR
 check Calendar,OPEN_CALENDAR
-Check the calendar,OPEN_CALENDAR
-Check the calendar .,OPEN_CALENDAR
-Calendar check,OPEN_CALENDAR
-Check the calendar :,OPEN_CALENDAR
-Check Calendar,OPEN_CALENDAR
 open schedule,OPEN_CALENDAR
-Open schedule,OPEN_CALENDAR
-Open schedule:,OPEN_CALENDAR
-Schedule open :,OPEN_CALENDAR
-Schedule open,OPEN_CALENDAR
-Open schedule is open .,OPEN_CALENDAR
 open news,OPEN_NEWS
-News open news,OPEN_NEWS
-The open news is open news,OPEN_NEWS
-The open news is open to the public .,OPEN_NEWS
-Open news:,OPEN_NEWS
-The open news is open news .,OPEN_NEWS
 launch news,OPEN_NEWS
-Launch news,OPEN_NEWS
-News launch news,OPEN_NEWS
-launch news news,OPEN_NEWS
-news launch news,OPEN_NEWS
 go to news,OPEN_NEWS
-Go to news,OPEN_NEWS
-go to the news,OPEN_NEWS
-Go to the news,OPEN_NEWS
-Go to news .,OPEN_NEWS
 start news site,OPEN_NEWS
-Start news site,OPEN_NEWS
-start news site .,OPEN_NEWS
-start site news,OPEN_NEWS
-start news site :,OPEN_NEWS
 show news,OPEN_NEWS
-Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News,OPEN_NEWS
-Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News,OPEN_NEWS
-Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show news,OPEN_NEWS
-Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show news - Show News - Show News,OPEN_NEWS
-Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show News - Show news - Show News - Show News - Show News,OPEN_NEWS
 access news,OPEN_NEWS
-Access news,OPEN_NEWS
-News access news,OPEN_NEWS
-Access news access news,OPEN_NEWS
-news access news,OPEN_NEWS
 news please,OPEN_NEWS
-Please read the news please .,OPEN_NEWS
-Please read the news please :,OPEN_NEWS
-Please read the news .,OPEN_NEWS
-Please read the news here .,OPEN_NEWS
-Please send news please,OPEN_NEWS
 bring up news,OPEN_NEWS
-bring up the news,OPEN_NEWS
-Bring up the news,OPEN_NEWS
-bring up the news .,OPEN_NEWS
-bring up news .,OPEN_NEWS
 check headlines,OPEN_NEWS
-Check headlines,OPEN_NEWS
-Check the headlines,OPEN_NEWS
-Check the headlines .,OPEN_NEWS
-Check headlines :,OPEN_NEWS
 open articles,OPEN_NEWS
-Articles open,OPEN_NEWS
-Articles open to the public,OPEN_NEWS
-Open Articles,OPEN_NEWS
-Open articles are open,OPEN_NEWS
-Articles open articles,OPEN_NEWS
 bookmark page,BOOKMARK_PAGE
-Bookmark page,BOOKMARK_PAGE
-Bookmarking page,BOOKMARK_PAGE
-Bookmark Page,BOOKMARK_PAGE
-Bookmark page :,BOOKMARK_PAGE
-Bookmarks page,BOOKMARK_PAGE
 save this page,BOOKMARK_PAGE
-Save this page,BOOKMARK_PAGE
-save this page .,BOOKMARK_PAGE
-save this page to save this page,BOOKMARK_PAGE
-save this page page,BOOKMARK_PAGE
 add to bookmarks,BOOKMARK_PAGE
-add bookmarks to bookmarks,BOOKMARK_PAGE
-Add bookmarks to bookmarks,BOOKMARK_PAGE
-add bookmarks to the bookmarks,BOOKMARK_PAGE
-Add bookmarks to the bookmarks,BOOKMARK_PAGE
 mark this site,BOOKMARK_PAGE
-mark this site mark this site,BOOKMARK_PAGE
-mark this site this site,BOOKMARK_PAGE
-mark this site mark this page,BOOKMARK_PAGE
-mark this site to mark this site,BOOKMARK_PAGE
 save bookmark,BOOKMARK_PAGE
-Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark,BOOKMARK_PAGE
-Save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark,BOOKMARK_PAGE
-Save bookmark,BOOKMARK_PAGE
-Save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - save bookmark - Save bookmark,BOOKMARK_PAGE
-Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark - Save bookmark,BOOKMARK_PAGE
 bookmark this,BOOKMARK_PAGE
-Bookmark this,BOOKMARK_PAGE
-Bookmark this page,BOOKMARK_PAGE
-This bookmark this,BOOKMARK_PAGE
-Bookmark this page .,BOOKMARK_PAGE
 store page,BOOKMARK_PAGE
-Store page,BOOKMARK_PAGE
-Store Page,BOOKMARK_PAGE
-Store page :,BOOKMARK_PAGE
-Store page .,BOOKMARK_PAGE
 add bookmark,BOOKMARK_PAGE
-Add bookmark,BOOKMARK_PAGE
-Add bookmarks,BOOKMARK_PAGE
-Add a bookmark,BOOKMARK_PAGE
-Add bookmark to your bookmarks,BOOKMARK_PAGE
 remember this page,BOOKMARK_PAGE
-Remember this page,BOOKMARK_PAGE
-remember this page .,BOOKMARK_PAGE
-remember this page :,BOOKMARK_PAGE
-remember this page remember this page,BOOKMARK_PAGE
 favorite this page,BOOKMARK_PAGE
-Favorite this page,BOOKMARK_PAGE
-Favorite this page page,BOOKMARK_PAGE
-This page is a favorite of mine,BOOKMARK_PAGE
-This page is a favorite of this page,BOOKMARK_PAGE
-This page is a favorite of ours,BOOKMARK_PAGE
 open bookmarks,OPEN_BOOKMARKS
-Open bookmarks,OPEN_BOOKMARKS
-Open Bookmarks,OPEN_BOOKMARKS
-Bookmarks open,OPEN_BOOKMARKS
-Open bookmarks .,OPEN_BOOKMARKS
 show bookmarks,OPEN_BOOKMARKS
-Show bookmarks,OPEN_BOOKMARKS
-Show Bookmarks,OPEN_BOOKMARKS
-Show bookmarks .,OPEN_BOOKMARKS
-Show Bookmarks .,OPEN_BOOKMARKS
 access bookmarks,OPEN_BOOKMARKS
-Access bookmarks,OPEN_BOOKMARKS
-Access Bookmarks,OPEN_BOOKMARKS
-Access bookmarks .,OPEN_BOOKMARKS
-Access bookmarks :,OPEN_BOOKMARKS
 bring up bookmarks,OPEN_BOOKMARKS
-Bring up bookmarks,OPEN_BOOKMARKS
-bring up bookmarks .,OPEN_BOOKMARKS
-Bring up Bookmarks,OPEN_BOOKMARKS
-Bring bookmarks up,OPEN_BOOKMARKS
 bookmarks please,OPEN_BOOKMARKS
-Bookmarks please.,OPEN_BOOKMARKS
-Bookmarks please,OPEN_BOOKMARKS
-Bookmarks please .,OPEN_BOOKMARKS
-Please use bookmarks .,OPEN_BOOKMARKS
-Please use bookmarks,OPEN_BOOKMARKS
 load bookmarks,OPEN_BOOKMARKS
-Load bookmarks,OPEN_BOOKMARKS
-Load Bookmarks,OPEN_BOOKMARKS
-Load bookmarks .,OPEN_BOOKMARKS
-Luggage bookmarks,OPEN_BOOKMARKS
 display bookmarks,OPEN_BOOKMARKS
-Display bookmarks,OPEN_BOOKMARKS
-Display Bookmarks,OPEN_BOOKMARKS
 get bookmarks,OPEN_BOOKMARKS
-Get bookmarks,OPEN_BOOKMARKS
-Get Bookmarks,OPEN_BOOKMARKS
-Get bookmarks .,OPEN_BOOKMARKS
 see bookmarks,OPEN_BOOKMARKS
-See bookmarks,OPEN_BOOKMARKS
-See bookmarks .,OPEN_BOOKMARKS
-See Bookmarks .,OPEN_BOOKMARKS
-bookmarks,OPEN_BOOKMARKS
-Bookmarks,OPEN_BOOKMARKS
 view bookmarks,OPEN_BOOKMARKS
-View bookmarks,OPEN_BOOKMARKS
-View Bookmarks,OPEN_BOOKMARKS
-Bookmarks to view,OPEN_BOOKMARKS
-bookmarks - view,OPEN_BOOKMARKS
 open downloads,OPEN_DOWNLOADS
-Open downloads,OPEN_DOWNLOADS
-Downloads are open .,OPEN_DOWNLOADS
-Downloads open,OPEN_DOWNLOADS
-Downloads open downloads,OPEN_DOWNLOADS
 show downloads,OPEN_DOWNLOADS
-Show downloads,OPEN_DOWNLOADS
-Downloads show downloads,OPEN_DOWNLOADS
-Downloads show,OPEN_DOWNLOADS
-Show Downloads,OPEN_DOWNLOADS
 access downloads,OPEN_DOWNLOADS
-Access downloads,OPEN_DOWNLOADS
-Downloads access downloads,OPEN_DOWNLOADS
-Access Downloads,OPEN_DOWNLOADS
-Access downloads .,OPEN_DOWNLOADS
-Downloads access downloads .,OPEN_DOWNLOADS
 bring up downloads,OPEN_DOWNLOADS
-Bring up downloads,OPEN_DOWNLOADS
-Downloads bring up,OPEN_DOWNLOADS
-bring up downloads .,OPEN_DOWNLOADS
-Downloads bring up .,OPEN_DOWNLOADS
 downloads please,OPEN_DOWNLOADS
-Downloads please,OPEN_DOWNLOADS
-Downloads please .,OPEN_DOWNLOADS
-Please download the files below .,OPEN_DOWNLOADS
-Downloads please :,OPEN_DOWNLOADS
-Please download the following files .,OPEN_DOWNLOADS
 check downloads,OPEN_DOWNLOADS
-Check downloads,OPEN_DOWNLOADS
-Check downloads .,OPEN_DOWNLOADS
-Check downloads :,OPEN_DOWNLOADS
-Downloads are checked .,OPEN_DOWNLOADS
-Downloads check .,OPEN_DOWNLOADS
 load downloads,OPEN_DOWNLOADS
-Load downloads,OPEN_DOWNLOADS
-Downloads load,OPEN_DOWNLOADS
-Downloads load downloads,OPEN_DOWNLOADS
-Downloads are loaded .,OPEN_DOWNLOADS
 get downloads,OPEN_DOWNLOADS
-Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads,OPEN_DOWNLOADS
-Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Download - Downloads,OPEN_DOWNLOADS
-Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - downloads - Downloads,OPEN_DOWNLOADS
-Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - downloads - Downloads - Downloads - Downloads - Downloads,OPEN_DOWNLOADS
-Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Downloads - Get Download,OPEN_DOWNLOADS
 view downloads,OPEN_DOWNLOADS
-View downloads,OPEN_DOWNLOADS
-Downloads view,OPEN_DOWNLOADS
-downloads view,OPEN_DOWNLOADS
-Downloads - View,OPEN_DOWNLOADS
 see downloaded files,OPEN_DOWNLOADS
-See downloaded files .,OPEN_DOWNLOADS
-see downloaded files .,OPEN_DOWNLOADS
-Downloaded files are available .,OPEN_DOWNLOADS
-See downloaded files for more information,OPEN_DOWNLOADS
 open settings,OPEN_SETTINGS
-Open settings settings,OPEN_SETTINGS
-Open settings settings .,OPEN_SETTINGS
-Setups open settings,OPEN_SETTINGS
-Open settings :,OPEN_SETTINGS
-open settings settings,OPEN_SETTINGS
 launch settings,OPEN_SETTINGS
-Launch settings to launch settings,OPEN_SETTINGS
-launch settings settings,OPEN_SETTINGS
-launch settings to launch settings,OPEN_SETTINGS
-Launch settings to launch the settings,OPEN_SETTINGS
 go to settings,OPEN_SETTINGS
-go to settings .,OPEN_SETTINGS
-Go to settings .,OPEN_SETTINGS
-go to settings / settings / go to settings /,OPEN_SETTINGS
-go to settings / settings /,OPEN_SETTINGS
-go to settings and go to settings .,OPEN_SETTINGS
 show settings,OPEN_SETTINGS
-Show settings to show settings,OPEN_SETTINGS
-Show settings to show,OPEN_SETTINGS
-Show settings to show the settings,OPEN_SETTINGS
-Show settings to show settings .,OPEN_SETTINGS
-Show settings to show the settings .,OPEN_SETTINGS
 access settings,OPEN_SETTINGS
-Access settings,OPEN_SETTINGS
-Access settings to access settings,OPEN_SETTINGS
-Access settings to access the settings,OPEN_SETTINGS
-Access settings can be used to access the settings,OPEN_SETTINGS
-access settings to access the settings,OPEN_SETTINGS
 settings please,OPEN_SETTINGS
-Please use the settings please .,OPEN_SETTINGS
-Please set the settings please,OPEN_SETTINGS
-Please set the settings please.,OPEN_SETTINGS
-Please use the settings please,OPEN_SETTINGS
-Please use the settings please :,OPEN_SETTINGS
 bring up settings,OPEN_SETTINGS
-Bring up settings,OPEN_SETTINGS
-Setups bring up settings,OPEN_SETTINGS
-Setups bring up,OPEN_SETTINGS
-bring up settings .,OPEN_SETTINGS
 check settings,OPEN_SETTINGS
-Check settings to check,OPEN_SETTINGS
-Check settings to check the settings,OPEN_SETTINGS
-Check the settings .,OPEN_SETTINGS
-Check settings to check the settings .,OPEN_SETTINGS
-Set the settings to check,OPEN_SETTINGS
 load settings,OPEN_SETTINGS
-Load settings,OPEN_SETTINGS
-load settings settings,OPEN_SETTINGS
-Load settings settings,OPEN_SETTINGS
-load settings to load the settings,OPEN_SETTINGS
 system settings,OPEN_SETTINGS
-System settings are the system settings .,OPEN_SETTINGS
-System settings - System settings -,OPEN_SETTINGS
-System settings:,OPEN_SETTINGS
-System settings are the system settings,OPEN_SETTINGS
-System settings: system settings,OPEN_SETTINGS
 close browser,CLOSE_BROWSER
-Close browser,CLOSE_BROWSER
-Close the browser,CLOSE_BROWSER
-Close browser browser,CLOSE_BROWSER
-Close Browser,CLOSE_BROWSER
-Close your browser,CLOSE_BROWSER
 exit browser,CLOSE_BROWSER
-Exit browser,CLOSE_BROWSER
-Exit the browser,CLOSE_BROWSER
-The browser exits,CLOSE_BROWSER
-Exit Browser,CLOSE_BROWSER
 shut down browser,CLOSE_BROWSER
-shut down the browser,CLOSE_BROWSER
-Shut down the browser,CLOSE_BROWSER
-Browser shut down,CLOSE_BROWSER
-shut down the browser .,CLOSE_BROWSER
 quit browser,CLOSE_BROWSER
-Browser quits,CLOSE_BROWSER
-Quit your browser,CLOSE_BROWSER
-Browser is able to quit,CLOSE_BROWSER
-Browser quits to quit,CLOSE_BROWSER
-Browser is able to quit .,CLOSE_BROWSER
 close everything,CLOSE_BROWSER
-Close everything to close,CLOSE_BROWSER
-Close everything!,CLOSE_BROWSER
-Close everything :,CLOSE_BROWSER
-Close everything close,CLOSE_BROWSER
-Close everything !,CLOSE_BROWSER
 shut browser,CLOSE_BROWSER
-Closed browser,CLOSE_BROWSER
-Closed the browser,CLOSE_BROWSER
-Close the browser .,CLOSE_BROWSER
 stop browser,CLOSE_BROWSER
-Browser stop,CLOSE_BROWSER
-Browser stop - Browser stop -,CLOSE_BROWSER
-Browser stop - Stop -,CLOSE_BROWSER
-Stop Browser,CLOSE_BROWSER
-Browser stop -,CLOSE_BROWSER
 leave browser,CLOSE_BROWSER
-Leave browser,CLOSE_BROWSER
-Leave Browser,CLOSE_BROWSER
-Leave browser to leave,CLOSE_BROWSER
-Leave browser .,CLOSE_BROWSER
-Leave browser:,CLOSE_BROWSER
 kill browser,CLOSE_BROWSER
-Browser kills,CLOSE_BROWSER
-Browser kill :,CLOSE_BROWSER
-Browser kill - Browser kill -,CLOSE_BROWSER
-Browser kill,CLOSE_BROWSER
-Browser kill browser,CLOSE_BROWSER
 exit application,CLOSE_BROWSER
-Exit application,CLOSE_BROWSER
-Exit Application,CLOSE_BROWSER
-Application to exit,CLOSE_BROWSER
-The exit application is,CLOSE_BROWSER
-Exit application :,CLOSE_BROWSER
+search on google,SEARCH_GOOGLE
+google search,SEARCH_GOOGLE
+find on google,SEARCH_GOOGLE
+look up on google,SEARCH_GOOGLE
+search google for,SEARCH_GOOGLE
+google for,SEARCH_GOOGLE
+look for,SEARCH_GOOGLE
+search about,SEARCH_GOOGLE
+google it,SEARCH_GOOGLE
+search on youtube,SEARCH_YOUTUBE
+youtube search,SEARCH_YOUTUBE
+find on youtube,SEARCH_YOUTUBE
+look up on youtube,SEARCH_YOUTUBE
+search youtube for,SEARCH_YOUTUBE
+youtube for,SEARCH_YOUTUBE
+play on youtube,SEARCH_YOUTUBE
+watch on youtube,SEARCH_YOUTUBE
+find video on youtube,SEARCH_YOUTUBE
+look for video,SEARCH_YOUTUBE
+play first video,PLAY_YOUTUBE_VIDEO
+play 1st video,PLAY_YOUTUBE_VIDEO
+play second video,PLAY_YOUTUBE_VIDEO
+play 2nd video,PLAY_YOUTUBE_VIDEO
+play third video,PLAY_YOUTUBE_VIDEO
+play 3rd video,PLAY_YOUTUBE_VIDEO
+start first video,PLAY_YOUTUBE_VIDEO
+start 1st video,PLAY_YOUTUBE_VIDEO
+open first video,PLAY_YOUTUBE_VIDEO
+watch first video,PLAY_YOUTUBE_VIDEO
+watch 2nd video,PLAY_YOUTUBE_VIDEO
+watch 3rd video,PLAY_YOUTUBE_VIDEO
+play video one,PLAY_YOUTUBE_VIDEO
+play video two,PLAY_YOUTUBE_VIDEO
+play video three,PLAY_YOUTUBE_VIDEO
+click first video,PLAY_YOUTUBE_VIDEO
+select first video,PLAY_YOUTUBE_VIDEO
+open the first,PLAY_YOUTUBE_VIDEO
+play number one,PLAY_YOUTUBE_VIDEO
+play number 1,PLAY_YOUTUBE_VIDEO
+stop video,STOP_YOUTUBE_VIDEO
+pause video,STOP_YOUTUBE_VIDEO
+pause playback,STOP_YOUTUBE_VIDEO
+halt video,STOP_YOUTUBE_VIDEO
+stop the video,STOP_YOUTUBE_VIDEO
+pause this,STOP_YOUTUBE_VIDEO
+pause,STOP_YOUTUBE_VIDEO
+stop playing,STOP_YOUTUBE_VIDEO
+hold video,STOP_YOUTUBE_VIDEO
+pause youtube,STOP_YOUTUBE_VIDEO
+stop it,STOP_YOUTUBE_VIDEO
+pause now,STOP_YOUTUBE_VIDEO
+hold on,STOP_YOUTUBE_VIDEO
+wait,STOP_YOUTUBE_VIDEO
+stop that,STOP_YOUTUBE_VIDEO
+resume video,RESUME_YOUTUBE_VIDEO
+continue video,RESUME_YOUTUBE_VIDEO
+play video,RESUME_YOUTUBE_VIDEO
+resume playback,RESUME_YOUTUBE_VIDEO
+continue playing,RESUME_YOUTUBE_VIDEO
+start video,RESUME_YOUTUBE_VIDEO
+resume youtube,RESUME_YOUTUBE_VIDEO
+continue youtube,RESUME_YOUTUBE_VIDEO
+unpause,RESUME_YOUTUBE_VIDEO
+keep playing,RESUME_YOUTUBE_VIDEO
+play again,RESUME_YOUTUBE_VIDEO
+continue it,RESUME_YOUTUBE_VIDEO
+resume it,RESUME_YOUTUBE_VIDEO
+play now,RESUME_YOUTUBE_VIDEO
+start playing,RESUME_YOUTUBE_VIDEO
+open first website,OPEN_FIRST_WEBSITE
+open 1st website,OPEN_FIRST_WEBSITE
+click first link,OPEN_FIRST_WEBSITE
+open first result,OPEN_FIRST_WEBSITE
+open first site,OPEN_FIRST_WEBSITE
+go to first,OPEN_FIRST_WEBSITE
+select first,OPEN_FIRST_WEBSITE
+first link,OPEN_FIRST_WEBSITE
+open the first,OPEN_FIRST_WEBSITE
+click the first,OPEN_FIRST_WEBSITE
+open number one,OPEN_FIRST_WEBSITE
+open top result,OPEN_FIRST_WEBSITE
+open first one,OPEN_FIRST_WEBSITE
+open second website,OPEN_SECOND_WEBSITE
+open 2nd website,OPEN_SECOND_WEBSITE
+click second link,OPEN_SECOND_WEBSITE
+open second result,OPEN_SECOND_WEBSITE
+open second site,OPEN_SECOND_WEBSITE
+go to second,OPEN_SECOND_WEBSITE
+select second,OPEN_SECOND_WEBSITE
+second link,OPEN_SECOND_WEBSITE
+open the second,OPEN_SECOND_WEBSITE
+click the second,OPEN_SECOND_WEBSITE
+open number two,OPEN_SECOND_WEBSITE
+open second one,OPEN_SECOND_WEBSITE
+open third website,OPEN_THIRD_WEBSITE
+open 3rd website,OPEN_THIRD_WEBSITE
+click third link,OPEN_THIRD_WEBSITE
+open third result,OPEN_THIRD_WEBSITE
+open third site,OPEN_THIRD_WEBSITE
+go to third,OPEN_THIRD_WEBSITE
+select third,OPEN_THIRD_WEBSITE
+third link,OPEN_THIRD_WEBSITE
+open the third,OPEN_THIRD_WEBSITE
+click the third,OPEN_THIRD_WEBSITE
+open number three,OPEN_THIRD_WEBSITE
+open third one,OPEN_THIRD_WEBSITE

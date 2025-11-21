@@ -5,6 +5,10 @@ from transformers import pipeline
 dataset = {
     "SCROLL_DOWN": ["scroll down", "move the page down", "go down", "scroll the screen down",
                     "take me lower", "move down", "page down", "slide down", "go further down", "bring the page lower"],
+
+    "SCROLL_UP": ["scroll up", "move the page up", "go up", "scroll the screen up",
+                  "take me higher", "move up", "page up", "slide up", "go further up", "bring the page higher"],
+
     "READ_SECTION": ["read this", "read the page", "read aloud", "read content", "start reading",
                      "read what’s on screen", "speak this page", "narrate this", "read text here", "tell me what’s written"],
     "REFRESH_PAGE": ["refresh", "reload page", "reload this tab", "refresh the site", "reload now",
@@ -78,7 +82,14 @@ for intent, commands in dataset.items():
 
         # Generate 5 paraphrases per command
         try:
-            paraphrases = paraphraser(cmd, max_length=50, do_sample=True, top_k=50, num_return_sequences=5)
+            paraphrases = paraphraser(
+                cmd,
+                max_length=50,
+                do_sample=True,
+                top_k=50,
+                num_return_sequences=5,
+                num_beams=5   # ✅ FIXED: matches num_return_sequences
+            )
             for p in paraphrases:
                 expanded_data.append([p["generated_text"], intent])
         except Exception as e:
@@ -88,7 +99,6 @@ for intent, commands in dataset.items():
 with open("commands_dataset_expanded.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
     writer.writerow(["command", "intent"])
-    for row in expanded_data:
-        writer.writerow(row)
+    writer.writerows(expanded_data)
 
 print("✅ Expanded dataset saved as commands_dataset_expanded.csv")

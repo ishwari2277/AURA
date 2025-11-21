@@ -1,0 +1,25 @@
+# Core dependencies
+sounddevice==0.4.6
+numpy==1.24.3
+wavio==0.0.8
+noisereduce==3.0.0
+soundfile==0.12.1
+
+# Speech recognition
+openai-whisper==20231117
+
+# NLP models
+transformers==4.35.0
+torch==2.1.0
+
+# Data handling
+pandas==2.0.3
+
+# WebSocket communication
+websockets==12.0
+
+# Text-to-speech
+pyttsx3==2.90
+
+# Optional: for GPU support (uncomment if you have CUDA)
+# torch==2.1.0+cu118 --index-url https://download.pytorch.org/whl/cu118

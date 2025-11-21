@@ -25,9 +25,16 @@ def denoise_audio(input_file="command.wav", output_file="clean_command.wav"):
 
 # Step 3: Transcribe with Whisper
 def transcribe_audio(file_path):
-    print("🤖 Loading Whisper model (medium for accuracy)...")
-    model = whisper.load_model("medium")  # or "large" for highest accuracy
-    result = model.transcribe(file_path, language="en")
+    print("🤖 Loading Whisper model (base - balanced accuracy & speed)...")
+    model = whisper.load_model("base")  # or "large" for highest accuracy
+    # Load audio with soundfile to avoid ffmpeg dependency
+    audio_data, sample_rate = sf.read(file_path)
+    # Convert to mono if stereo
+    if len(audio_data.shape) > 1:
+        audio_data = audio_data.mean(axis=1)
+    # Whisper expects float32 normalized to [-1, 1]
+    audio_data = audio_data.astype(np.float32)
+    result = model.transcribe(audio_data, language="en", fp16=False)
     print("📝 Transcribed Text:", result["text"])
     return result["text"]
 

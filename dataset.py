@@ -6,7 +6,20 @@ dataset = {
 
     "READ_SECTION": [
         "read this", "read the page", "read aloud", "read content", "start reading",
-        "read what’s on screen", "speak this page", "narrate this", "read text here", "tell me what’s written"
+        "read what's on screen", "speak this page", "narrate this", "read text here", "tell me what's written",
+        "read page", "read it", "speak it", "tell me", "narrate page", "read now"
+    ],
+
+    "STOP_READING": [
+        "stop reading", "stop", "pause reading", "halt reading", "stop it",
+        "stop speaking", "be quiet", "silence", "shut up", "stop talking",
+        "pause", "hold on", "wait", "stop now", "quiet"
+    ],
+
+    "RESUME_READING": [
+        "resume reading", "continue reading", "keep reading", "go on", "continue",
+        "resume", "carry on", "keep going", "start again", "play reading",
+        "unpause", "continue it", "read more", "keep talking", "go ahead"
     ],
 
     "REFRESH_PAGE": [
@@ -147,5 +160,57 @@ dataset = {
     "CLOSE_BROWSER": [
         "close browser", "exit browser", "shut down browser", "quit browser", "close everything",
         "shut browser", "stop browser", "leave browser", "kill browser", "exit application"
+    ],
+
+    "SEARCH_GOOGLE": [
+        "search on google", "google search", "find on google", "look up on google",
+        "search google for", "google for", "look for", "search about", "google it"
+    ],
+
+    "SEARCH_YOUTUBE": [
+        "search on youtube", "youtube search", "find on youtube", "look up on youtube",
+        "search youtube for", "youtube for", "play on youtube", "watch on youtube",
+        "find video on youtube", "look for video"
+    ],
+
+    # 🆕 Added intent for playing numbered videos
+    "PLAY_YOUTUBE_VIDEO": [
+        "play first video", "play 1st video", "play second video", "play 2nd video",
+        "play third video", "play 3rd video", "start first video", "start 1st video",
+        "open first video", "watch first video", "watch 2nd video", "watch 3rd video",
+        "play video one", "play video two", "play video three", "click first video",
+        "select first video", "open the first", "play number one", "play number 1"
+    ],
+
+    "STOP_YOUTUBE_VIDEO": [
+        "stop video", "pause video", "pause playback", "halt video", "stop the video",
+        "pause this", "pause", "stop playing", "hold video", "pause youtube",
+        "stop it", "pause now", "hold on", "wait", "stop that"
+    ],
+    
+    "RESUME_YOUTUBE_VIDEO": [
+        "resume video", "continue video", "play video", "resume playback", "continue playing",
+        "start video", "resume youtube", "continue youtube", "unpause", "keep playing",
+        "play again", "continue it", "resume it", "play now", "start playing"
+    ],
+
+    # 🆕 Added intent for opening numbered search results
+    "OPEN_FIRST_WEBSITE": [
+        "open first website", "open 1st website", "click first link", "open first result",
+        "open first site", "go to first", "select first", "first link", "open the first",
+        "click the first", "open number one", "open top result", "open first one"
+    ],
+
+    "OPEN_SECOND_WEBSITE": [
+        "open second website", "open 2nd website", "click second link", "open second result",
+        "open second site", "go to second", "select second", "second link", "open the second",
+        "click the second", "open number two", "open second one"
+    ],
+
+    "OPEN_THIRD_WEBSITE": [
+        "open third website", "open 3rd website", "click third link", "open third result",
+        "open third site", "go to third", "select third", "third link", "open the third",
+        "click the third", "open number three", "open third one"
     ]
+
 }
