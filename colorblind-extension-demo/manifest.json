@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Color Vision Accessibility Demo",
+  "version": "1.0",
+  "description": "Demo extension with diagnostic test, daltonization, and accessibility features.",
+  "permissions": ["storage", "scripting", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["daltonize.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
+

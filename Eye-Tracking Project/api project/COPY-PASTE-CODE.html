@@ -1,0 +1,179 @@
+<!--
+  ============================================
+  👁️ EYE TRACKING TOOLKIT - QUICK INSTALL
+  ============================================
+  
+  Copy the code below and paste it before the closing </body> tag
+  in ANY website to add eye tracking functionality!
+  
+  That's it - just 2 lines of code!
+-->
+
+<!-- Eye Tracking Toolkit - Add these 2 lines -->
+<script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+<script src="eye-tracking-toolkit.js"></script>
+
+
+<!--
+  ============================================
+  WHAT YOU GET:
+  ============================================
+  
+  ✅ Auto-scroll when looking at top/bottom of screen
+  ✅ Hover effects when looking at elements
+  ✅ Dwell-to-click (look for 2 seconds to click)
+  ✅ Visual feedback (blue bubble + virtual cursor)
+  ✅ Control panel with real-time settings
+  ✅ Fully configurable (scroll speed, dwell time, etc.)
+  ✅ Performance optimized (60 FPS)
+  ✅ Works on any website!
+  
+  
+  ============================================
+  FULL EXAMPLE:
+  ============================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Website with Eye Tracking</title>
+</head>
+<body>
+  
+  <!-- Your existing website content -->
+  <h1>Welcome to My Website</h1>
+  <p>This website now has eye tracking!</p>
+  
+  <!-- ADD THESE 2 LINES HERE -->
+  <script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+  <script src="eye-tracking-toolkit.js"></script>
+  
+</body>
+</html>
+
+
+<!--
+  ============================================
+  HOW TO USE:
+  ============================================
+  
+  1. User clicks "Start Tracking" button (appears in top-right corner)
+  2. Follow calibration dots with eyes (takes ~10 seconds)
+  3. Eye tracking is now active!
+  
+  FEATURES:
+  - Look at top/bottom to scroll
+  - Look at elements to hover
+  - Look at element for 2 seconds to click
+  - Use control panel to adjust settings
+  
+  
+  ============================================
+  JAVASCRIPT API (OPTIONAL):
+  ============================================
+-->
+
+<script>
+  // Start tracking programmatically
+  window.EyeTrackingToolkit.start();
+  
+  // Stop tracking
+  window.EyeTrackingToolkit.stop();
+  
+  // Update dwell time (seconds)
+  window.EyeTrackingToolkit.updateDwellTime(3);
+  
+  // Update scroll zone size (pixels)
+  window.EyeTrackingToolkit.updateScrollZone(150);
+  
+  // Update scroll speed
+  window.EyeTrackingToolkit.updateScrollSpeed(30);
+  
+  // Toggle features
+  window.EyeTrackingToolkit.toggleHover();
+  window.EyeTrackingToolkit.toggleClick();
+  
+  // Access configuration
+  console.log(window.EyeTrackingToolkit.config);
+</script>
+
+
+<!--
+  ============================================
+  CONFIGURATION (OPTIONAL):
+  ============================================
+  
+  To customize default settings, edit these values in eye-tracking-toolkit.js:
+  
+  const CONFIG = {
+    scrollZoneSize: 100,           // Scroll trigger zone (pixels)
+    scrollSpeedMultiplier: 20,     // Scroll speed
+    dwellDuration: 2000,           // Dwell time for click (milliseconds)
+    hoverEnabled: true,            // Enable hover effects
+    clickEnabled: true,            // Enable dwell-to-click
+    showControlPanel: true,        // Show/hide control panel
+    controlPanelPosition: 'top-right', // Panel position
+  };
+  
+  
+  ============================================
+  HIDE CONTROL PANEL:
+  ============================================
+  
+  To use eye tracking without the UI panel:
+  1. Open eye-tracking-toolkit.js
+  2. Find: showControlPanel: true
+  3. Change to: showControlPanel: false
+  4. Control via JavaScript API instead
+  
+  
+  ============================================
+  REQUIREMENTS:
+  ============================================
+  
+  - Modern browser (Chrome, Firefox, Edge, Safari)
+  - Working webcam
+  - Camera permission granted
+  - Good lighting conditions
+  
+  
+  ============================================
+  TROUBLESHOOTING:
+  ============================================
+  
+  Bubble not visible?
+  → Complete calibration first
+  → Check camera permission
+  → Ensure good lighting
+  
+  Scrolling not working?
+  → Look at very top/bottom of screen
+  → Adjust scroll zone size in settings
+  → Check page is scrollable
+  
+  Clicking not working?
+  → Enable "Dwell to Click" in settings
+  → Look at element for full 2 seconds
+  → Check element is clickable
+  
+  
+  ============================================
+  SUPPORT:
+  ============================================
+  
+  For issues:
+  - Check browser console (F12) for errors
+  - Ensure both scripts are loaded correctly
+  - Test with toolkit-demo.html first
+  - Verify camera is working
+  
+  
+  ============================================
+  LICENSE:
+  ============================================
+  
+  Free to use for personal and commercial projects!
+  
+-->

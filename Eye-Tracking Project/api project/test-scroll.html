@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll Test - Mouse Simulation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 3000px;
+      background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+    }
+    
+    .content {
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .section {
+      margin: 100px 0;
+      padding: 40px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    /* Mouse cursor indicator */
+    #cursor {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid #3b82f6;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.3) 50%, rgba(59, 130, 246, 0.1) 70%);
+      box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.8);
+      pointer-events: none;
+      z-index: 999999;
+      display: none;
+    }
+    
+    /* Scroll zones */
+    .scroll-zone-top, .scroll-zone-bottom {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 100px; /* Trigger zone for bubble edges */
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .scroll-zone-top {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(255,0,0,0.3), transparent);
+      border-bottom: 2px dashed rgba(255,0,0,0.6);
+    }
+    
+    .scroll-zone-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(0,255,0,0.3), transparent);
+      border-top: 2px dashed rgba(0,255,0,0.6);
+    }
+    
+    .scrolling-up .scroll-zone-top {
+      opacity: 0.8;
+    }
+    
+    .scrolling-down .scroll-zone-bottom {
+      opacity: 0.8;
+    }
+    
+    .info-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      max-width: 350px;
+    }
+    
+    .info-panel h3 {
+      margin-top: 0;
+      color: #111827;
+    }
+    
+    .status {
+      font-size: 14px;
+      color: #6b7280;
+      margin: 8px 0;
+    }
+    
+    .status strong {
+      color: #111827;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    
+    .btn-start {
+      background: #10b981;
+      color: white;
+    }
+    
+    .btn-start:hover {
+      background: #059669;
+    }
+    
+    .btn-stop {
+      background: #ef4444;
+      color: white;
+    }
+    
+    .btn-stop:hover {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <!-- Scroll Zone Indicators -->
+  <div class="scroll-zone-top"></div>
+  <div class="scroll-zone-bottom"></div>
+  
+  <!-- Mouse Cursor Indicator -->
+  <div id="cursor"></div>
+  
+  <!-- Info Panel -->
+  <div class="info-panel">
+    <h3>🖱️ Scroll Test</h3>
+    <button class="btn-start" onclick="startTest()">Start Mouse Tracking</button>
+    <button class="btn-stop" onclick="stopTest()">Stop Tracking</button>
+    <div class="status" id="mousePos"><strong>Mouse:</strong> Not tracking</div>
+    <div class="status" id="scrollPos"><strong>Scroll:</strong> 0px</div>
+    <div class="status" id="zone"><strong>Zone:</strong> Middle</div>
+    <div class="status" id="speed"><strong>Speed:</strong> 0</div>
+    <p style="font-size: 12px; color: #9ca3af; margin-top: 15px;">
+      Move the <strong>bubble's edge</strong> to touch the <strong style="color: #ef4444;">top 100px</strong> to scroll UP or 
+      <strong style="color: #10b981;">bottom 100px</strong> to scroll DOWN.
+    </p>
+  </div>
+  
+  <div class="content">
+    <div class="section">
+      <h1>🔝 Top of Page</h1>
+      <p>This is a test page to verify the scroll functionality works correctly.</p>
+      <p>The page is intentionally long to test scrolling behavior.</p>
+    </div>
+    
+    <div class="section">
+      <h2>Section 1</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    
+    <div class="section">
+      <h2>Section 2</h2>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </div>
+    
+    <div class="section">
+      <h2>Section 3</h2>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+    
+    <div class="section">
+      <h2>Section 4</h2>
+      <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    </div>
+    
+    <div class="section">
+      <h2>Section 5</h2>
+      <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+    </div>
+    
+    <div class="section">
+      <h1>🔽 Bottom of Page</h1>
+      <p>You've reached the end. Try scrolling back up by moving your mouse to the top!</p>
+    </div>
+  </div>
+
+  <script>
+    let tracking = false;
+    let currentScrollSpeed = 0;
+    let currentScrollDirection = null;
+    let scrollAnimationFrame = null;
+    
+    function startTest() {
+      tracking = true;
+      document.getElementById('cursor').style.display = 'block';
+      console.log('✅ Mouse tracking started');
+    }
+    
+    function stopTest() {
+      tracking = false;
+      document.getElementById('cursor').style.display = 'none';
+      stopScrolling();
+      document.body.classList.remove('scrolling-up', 'scrolling-down');
+      console.log('⛔ Mouse tracking stopped');
+    }
+    
+    document.addEventListener('mousemove', function(e) {
+      if (!tracking) return;
+      
+      const x = e.clientX;
+      const y = e.clientY;
+      
+      // Position cursor
+      const cursor = document.getElementById('cursor');
+      cursor.style.left = (x - 40) + 'px';
+      cursor.style.top = (y - 40) + 'px';
+      
+      // Update display
+      document.getElementById('mousePos').innerHTML = `<strong>Mouse:</strong> X: ${x}, Y: ${y}`;
+      document.getElementById('scrollPos').innerHTML = `<strong>Scroll:</strong> ${Math.round(window.pageYOffset)}px`;
+      
+      // Define scroll zones (when bubble TOUCHES these areas)
+      const scrollTopThreshold = 100;
+      const scrollBottomThreshold = 100;
+      
+      let scrollSpeed = 0;
+      let scrollDirection = null;
+      let zoneName = 'Middle';
+      
+      // BUBBLE EDGE DETECTION (same as main page)
+      // Cursor is 80px wide/tall, centered at x,y (so edges are ±40px from center)
+      const bubbleRadius = 40;
+      const bubbleTop = y - bubbleRadius;      // Top edge of bubble
+      const bubbleBottom = y + bubbleRadius;    // Bottom edge of bubble
+      
+      // Scroll UP when BUBBLE TOP EDGE touches the top zone
+      if (bubbleTop < scrollTopThreshold) {
+        const penetration = scrollTopThreshold - bubbleTop;
+        const maxPenetration = scrollTopThreshold;
+        const penetrationRatio = Math.min(penetration / maxPenetration, 1);
+        scrollSpeed = Math.max(3, Math.min(25, 20 * penetrationRatio));
+        scrollDirection = 'up';
+        zoneName = `🔼 TOP (bubble top=${Math.round(bubbleTop)}, penetration=${Math.round(penetration)})`;
+        document.body.classList.add('scrolling-up');
+        document.body.classList.remove('scrolling-down');
+        console.log(`🔼 BUBBLE TOP at ${bubbleTop.toFixed(1)}px touching TOP zone (${scrollTopThreshold}px), penetration=${penetration.toFixed(1)}px, ratio=${penetrationRatio.toFixed(2)}, speed=${scrollSpeed.toFixed(1)}`);
+      } 
+      // Scroll DOWN when BUBBLE BOTTOM EDGE touches the bottom zone
+      else if (bubbleBottom > (window.innerHeight - scrollBottomThreshold)) {
+        const bottomZoneStart = window.innerHeight - scrollBottomThreshold;
+        const penetration = bubbleBottom - bottomZoneStart;
+        const maxPenetration = scrollBottomThreshold;
+        const penetrationRatio = Math.min(penetration / maxPenetration, 1);
+        scrollSpeed = Math.max(3, Math.min(25, 20 * penetrationRatio));
+        scrollDirection = 'down';
+        zoneName = `🔽 BOTTOM (bubble bottom=${Math.round(bubbleBottom)}, penetration=${Math.round(penetration)})`;
+        document.body.classList.add('scrolling-down');
+        document.body.classList.remove('scrolling-up');
+        console.log(`🔽 BUBBLE BOTTOM at ${bubbleBottom.toFixed(1)}px touching BOTTOM zone (starts at ${bottomZoneStart}px), penetration=${penetration.toFixed(1)}px, ratio=${penetrationRatio.toFixed(2)}, speed=${scrollSpeed.toFixed(1)}`);
+      } 
+      // Stop scrolling in middle
+      else {
+        document.body.classList.remove('scrolling-up', 'scrolling-down');
+        zoneName = `⏸️ Middle (bubble: ${Math.round(bubbleTop)}-${Math.round(bubbleBottom)})`;
+      }
+      
+      document.getElementById('zone').innerHTML = `<strong>Zone:</strong> ${zoneName}`;
+      document.getElementById('speed').innerHTML = `<strong>Speed:</strong> ${scrollSpeed.toFixed(1)}`;
+      
+      // Update current scroll parameters
+      currentScrollSpeed = scrollSpeed;
+      currentScrollDirection = scrollDirection;
+      
+      // Start scrolling animation if not already running
+      if (!scrollAnimationFrame && (scrollSpeed > 0 && scrollDirection)) {
+        startScrollAnimation();
+      }
+    });
+    
+    function startScrollAnimation() {
+      function animate() {
+        // Check if we should continue scrolling
+        if (currentScrollSpeed === 0 || !currentScrollDirection) {
+          stopScrolling();
+          return;
+        }
+        
+        // Check if we've reached document boundaries
+        const atTop = window.pageYOffset <= 0;
+        const atBottom = window.pageYOffset + window.innerHeight >= document.body.scrollHeight - 1;
+        
+        // Stop scrolling at boundaries
+        if ((currentScrollDirection === 'up' && atTop) || (currentScrollDirection === 'down' && atBottom)) {
+          console.log(`⛔ Reached ${currentScrollDirection === 'up' ? 'TOP' : 'BOTTOM'} boundary`);
+          stopScrolling();
+          return;
+        }
+        
+        // Apply scrolling
+        if (currentScrollDirection === 'up') {
+          window.scrollBy({
+            top: -currentScrollSpeed,
+            behavior: 'auto'
+          });
+          console.log(`⬆️ Scrolling UP: ${currentScrollSpeed.toFixed(1)}px`);
+        } else if (currentScrollDirection === 'down') {
+          window.scrollBy({
+            top: currentScrollSpeed,
+            behavior: 'auto'
+          });
+          console.log(`⬇️ Scrolling DOWN: ${currentScrollSpeed.toFixed(1)}px`);
+        }
+        
+        // Continue animation loop
+        scrollAnimationFrame = requestAnimationFrame(animate);
+      }
+      
+      // Start the animation
+      console.log('🎬 Starting scroll animation');
+      scrollAnimationFrame = requestAnimationFrame(animate);
+    }
+    
+    function stopScrolling() {
+      if (scrollAnimationFrame) {
+        cancelAnimationFrame(scrollAnimationFrame);
+        scrollAnimationFrame = null;
+        console.log('🛑 Stopped scroll animation');
+      }
+      currentScrollSpeed = 0;
+      currentScrollDirection = null;
+    }
+  </script>
+</body>
+</html>

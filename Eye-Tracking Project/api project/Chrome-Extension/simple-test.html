@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://api.gazerecorder.com; connect-src *;">
+  <title>Simple Test - Eye Tracking Extension</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f3f4f6;
+    }
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin: 20px 0;
+    }
+    h1 {
+      color: #667eea;
+    }
+    .status {
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .success {
+      background: #d1fae5;
+      border: 2px solid #10b981;
+      color: #065f46;
+    }
+    .error {
+      background: #fee2e2;
+      border: 2px solid #ef4444;
+      color: #991b1b;
+    }
+    .info {
+      background: #dbeafe;
+      border: 2px solid #3b82f6;
+      color: #1e40af;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+    }
+    button:hover {
+      background: #5568d3;
+    }
+    code {
+      background: #1f2937;
+      color: #10b981;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+    .console-output {
+      background: #1f2937;
+      color: #e5e7eb;
+      padding: 15px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin: 15px 0;
+      max-height: 300px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .instructions {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    .instructions h3 {
+      margin-top: 0;
+      color: #d97706;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🎯 Simple Eye Tracking Test</h1>
+    
+    <div class="instructions">
+      <h3>📋 Instructions:</h3>
+      <ol>
+        <li><strong>Open this page at:</strong> <code>http://localhost:8081/simple-test.html</code></li>
+        <li><strong>Open Console:</strong> Press <code>F12</code></li>
+        <li><strong>Look for:</strong> Green message below (auto-detects content script)</li>
+        <li><strong>Then:</strong> Click extension icon → "Start Tracking"</li>
+      </ol>
+    </div>
+
+    <div id="status" class="status info">
+      ⏳ Checking if content script is loaded...
+    </div>
+
+    <div class="box" style="background: #f9fafb;">
+      <h3>📊 Real-Time Status:</h3>
+      <p><strong>Content Script:</strong> <span id="statusContentScript">Checking...</span></p>
+      <p><strong>GazeCloudAPI:</strong> <span id="statusGazeAPI">Not loaded</span></p>
+      <p><strong>Eye Tracking Toolkit:</strong> <span id="statusToolkit">Not loaded</span></p>
+      <p><strong>Visual Elements:</strong> <span id="statusElements">Not present</span></p>
+    </div>
+
+    <button onclick="checkStatus()">🔄 Refresh Status</button>
+    <button onclick="showConsoleHelp()">📖 Console Help</button>
+
+    <div class="console-output" id="output">
+Waiting for content script...
+
+If you see "👁️ Eye Tracking Content Script Loaded!" below, it's working!
+
+Otherwise:
+1. Make sure you're on http://localhost:8081/simple-test.html (NOT file://)
+2. Reload extension in chrome://extensions/
+3. Refresh this page (F5)
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>🎮 Test Controls</h2>
+    <p>Once content script is loaded, click extension icon and click "Start Tracking"</p>
+    <p>You should see the status change above in real-time!</p>
+  </div>
+
+  <script>
+    // Log page load
+    console.log('🌐 Simple test page loaded at:', window.location.href);
+    console.log('📍 Protocol:', window.location.protocol);
+    
+    if (window.location.protocol === 'file:') {
+      console.error('❌ WARNING: file:// protocol detected!');
+      console.error('   Content scripts will NOT work on file:// URLs');
+      console.error('   Open this at: http://localhost:8081/simple-test.html');
+    }
+
+    // Check status every second
+    setInterval(checkStatus, 1000);
+
+    // Initial check after small delay
+    setTimeout(checkStatus, 500);
+
+    function checkStatus() {
+      const output = document.getElementById('output');
+      const statusDiv = document.getElementById('status');
+      
+      let log = 'Status Check at ' + new Date().toLocaleTimeString() + '\n';
+      log += '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
+
+      // Check 1: Content Script Container
+      const container = document.getElementById('eye-tracking-toolkit');
+      const hasContainer = !!container;
+      document.getElementById('statusContentScript').textContent = hasContainer ? '✅ Loaded' : '❌ Not loaded';
+      document.getElementById('statusContentScript').style.color = hasContainer ? '#10b981' : '#ef4444';
+      log += '1. Content Script Container: ' + (hasContainer ? '✅ FOUND' : '❌ NOT FOUND') + '\n';
+
+      // Check 2: GazeCloudAPI
+      const hasAPI = typeof GazeCloudAPI !== 'undefined';
+      document.getElementById('statusGazeAPI').textContent = hasAPI ? '✅ Loaded' : '❌ Not loaded';
+      document.getElementById('statusGazeAPI').style.color = hasAPI ? '#10b981' : '#ef4444';
+      log += '2. GazeCloudAPI: ' + (hasAPI ? '✅ LOADED' : '❌ NOT LOADED') + '\n';
+
+      // Check 3: Eye Tracking Toolkit
+      const hasToolkit = typeof window.EyeTrackingToolkit !== 'undefined';
+      document.getElementById('statusToolkit').textContent = hasToolkit ? '✅ Loaded' : '❌ Not loaded';
+      document.getElementById('statusToolkit').style.color = hasToolkit ? '#10b981' : '#ef4444';
+      log += '3. Eye Tracking Toolkit: ' + (hasToolkit ? '✅ LOADED' : '❌ NOT LOADED') + '\n';
+
+      // Check 4: Visual Elements
+      const bubble = document.getElementById('et-gaze');
+      const cursor = document.getElementById('et-virtual-cursor');
+      const hasElements = bubble && cursor;
+      document.getElementById('statusElements').textContent = hasElements ? '✅ Present' : '❌ Not present';
+      document.getElementById('statusElements').style.color = hasElements ? '#10b981' : '#ef4444';
+      log += '4. Visual Elements: ' + (hasElements ? '✅ PRESENT' : '❌ NOT PRESENT') + '\n';
+
+      log += '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+
+      // Overall status
+      const allGood = hasContainer && hasAPI && hasToolkit && hasElements;
+      const someGood = hasContainer || hasAPI || hasToolkit;
+      
+      if (allGood) {
+        statusDiv.className = 'status success';
+        statusDiv.innerHTML = '✅ SUCCESS! Eye tracking is active and working!';
+        log += '\n✅ STATUS: ALL SYSTEMS OPERATIONAL\n';
+      } else if (someGood) {
+        statusDiv.className = 'status info';
+        if (hasContainer && !hasAPI) {
+          statusDiv.innerHTML = '⏳ Content script loaded. Starting eye tracking...';
+          log += '\n⏳ STATUS: LOADING IN PROGRESS\n';
+        } else {
+          statusDiv.innerHTML = '⚠️ Partial loading. Check console for details.';
+          log += '\n⚠️ STATUS: PARTIAL LOADING\n';
+        }
+      } else {
+        statusDiv.className = 'status error';
+        if (window.location.protocol === 'file:') {
+          statusDiv.innerHTML = '❌ ERROR: Cannot load on file:// URLs!<br>Open at: <code>http://localhost:8081/simple-test.html</code>';
+          log += '\n❌ STATUS: WRONG PROTOCOL (file://)\n';
+        } else {
+          statusDiv.innerHTML = '❌ Content script not loaded. Click extension icon → "Start Tracking"';
+          log += '\n❌ STATUS: NOT STARTED\n';
+        }
+      }
+
+      output.textContent = log;
+    }
+
+    function showConsoleHelp() {
+      alert(`📖 Console Help:
+
+1. Press F12 to open DevTools
+2. Go to Console tab
+3. Look for these messages:
+
+✅ "👁️ Eye Tracking Content Script Loaded!"
+   → This means extension is working
+
+❌ No message
+   → Extension not loaded or wrong URL
+
+Try:
+- Reload extension: chrome://extensions/
+- Refresh this page: F5
+- Make sure URL is: http://localhost:8081/simple-test.html`);
+    }
+
+    // Listen for console messages
+    const originalLog = console.log;
+    console.log = function(...args) {
+      originalLog.apply(console, args);
+      
+      // Check if it's the content script message
+      if (args[0] && args[0].includes('Eye Tracking Content Script Loaded')) {
+        const statusDiv = document.getElementById('status');
+        statusDiv.className = 'status success';
+        statusDiv.innerHTML = '✅ Content Script Detected! Now click extension icon → "Start Tracking"';
+        checkStatus();
+      }
+    };
+
+    // Protocol warning
+    if (window.location.protocol === 'file:') {
+      setTimeout(() => {
+        const statusDiv = document.getElementById('status');
+        statusDiv.className = 'status error';
+        statusDiv.innerHTML = `❌ ERROR: file:// URLs don't work!<br><br>
+          <strong>Open this instead:</strong><br>
+          <code>http://localhost:8081/simple-test.html</code><br><br>
+          <small>(Make sure local server is running)</small>`;
+      }, 2000);
+    }
+  </script>
+</body>
+</html>

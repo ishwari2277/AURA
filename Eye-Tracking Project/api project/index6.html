@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page | Bootstrap with Eye Tracking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+  <style>
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .hero {
+      background: linear-gradient(120deg, #4f46e5, #3b82f6);
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    .feature-icon {
+      font-size: 40px;
+      color: #3b82f6;
+    }
+    .pricing {
+      background-color: #f9fafb;
+      padding: 80px 0;
+    }
+    .pricing-card {
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    footer {
+      background-color: #111827;
+      color: #9ca3af;
+      padding: 40px 0;
+    }
+    
+    /* Eye Tracking Styles */
+    #gaze {
+      position: absolute;
+      display: none;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: solid 3px #3b82f6;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.3) 50%, rgba(59, 130, 246, 0.1) 70%);
+      box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.8);
+      pointer-events: none;
+      z-index: 999999;
+      left: 100px;
+      top: 100px;
+      transition: transform 0.1s ease-out; /* Add smooth transition for the gaze bubble */
+    }
+    
+    /* Scroll zones - visual indicators for scroll trigger areas */
+    .scroll-zone-top, .scroll-zone-bottom {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: 100px; /* Matches bubble trigger zone */
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .scroll-zone-top {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(255,0,0,0.3), transparent);
+      border-bottom: 2px dashed rgba(255,0,0,0.5);
+    }
+    
+    .scroll-zone-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(0,255,0,0.3), transparent);
+      border-top: 2px dashed rgba(0,255,0,0.5);
+    }
+    
+    .scrolling-up .scroll-zone-top,
+    .scrolling-down .scroll-zone-bottom {
+      opacity: 0.8;
+    }
+    
+    /* Eye Tracking Control Panel */
+    .eye-tracking-panel {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      max-width: 300px;
+    }
+    
+    /* Hide navbar and control panel during calibration */
+    body.calibrating .navbar,
+    body.calibrating .eye-tracking-panel {
+      display: none !important;
+    }
+    
+    .eye-tracking-panel h6 {
+      margin-bottom: 15px;
+      color: #111827;
+      font-weight: 600;
+    }
+    
+    .eye-tracking-panel button {
+      margin: 5px 0;
+    }
+    
+    .gaze-data {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9fafb;
+      border-radius: 6px;
+    }
+    
+    .gaze-data p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Zone Indicators -->
+  <div class="scroll-zone-top"></div>
+  <div class="scroll-zone-bottom"></div>
+
+  <!-- Eye Tracking Control Panel -->
+  <div class="eye-tracking-panel">
+    <h6><i class="bi bi-eye"></i> Eye Tracking</h6>
+    <button class="btn btn-success btn-sm w-100" onclick="startTracking();">
+      <i class="bi bi-play-fill"></i> Start Tracking
+    </button>
+    <button class="btn btn-danger btn-sm w-100" onclick="GazeCloudAPI.StopEyeTracking();">
+      <i class="bi bi-stop-fill"></i> Stop Tracking
+    </button>
+    <div class="gaze-data">
+      <p id="GazeData"><strong>Gaze:</strong> Not tracking</p>
+      <p id="HeadPhoseData"><strong>Head Position:</strong> N/A</p>
+      <p id="HeadRotData"><strong>Head Rotation:</strong> N/A</p>
+    </div>
+  </div>
+
+  <!-- Gaze Indicator -->
+  <div id="gaze"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">BrandName</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Welcome to Our Landing Page</h1>
+      <p class="lead mt-3">Empower your business with modern digital solutions.</p>
+      <a href="#pricing" class="btn btn-light btn-lg mt-4">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-5" id="features">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Our Features</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="feature-icon mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h5>Fast & Reliable</h5>
+            <p>Experience blazing-fast performance powered by cutting-edge technology.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="feature-icon mb-3"><i class="bi bi-shield-check"></i></div>
+            <h5>Secure</h5>
+            <p>Top-notch security ensures your data and privacy are always protected.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="feature-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+            <h5>Scalable</h5>
+            <p>Grow your business seamlessly with our scalable solutions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-light py-5" id="testimonials">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">What Our Clients Say</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4">
+            <p>"Amazing product! Our team productivity doubled within weeks."</p>
+            <h6 class="mt-3 fw-bold">– Sarah Lee</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4">
+            <p>"The best experience we've had with any service provider."</p>
+            <h6 class="mt-3 fw-bold">– John Smith</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4">
+            <p>"Support team is fantastic, always ready to help us out."</p>
+            <h6 class="mt-3 fw-bold">– Priya Sharma</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Choose Your Plan</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="card pricing-card p-4">
+            <h5>Basic</h5>
+            <h2 class="my-3">$9<span class="fs-6">/mo</span></h2>
+            <ul class="list-unstyled">
+              <li>✔ 5 Projects</li>
+              <li>✔ 10GB Storage</li>
+              <li>✔ Email Support</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Get Started</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card pricing-card p-4 border-primary border-2">
+            <h5 class="text-primary">Pro</h5>
+            <h2 class="my-3">$19<span class="fs-6">/mo</span></h2>
+            <ul class="list-unstyled">
+              <li>✔ 20 Projects</li>
+              <li>✔ 100GB Storage</li>
+              <li>✔ Priority Support</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Buy Now</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card pricing-card p-4">
+            <h5>Enterprise</h5>
+            <h2 class="my-3">$49<span class="fs-6">/mo</span></h2>
+            <ul class="list-unstyled">
+              <li>✔ Unlimited Projects</li>
+              <li>✔ 1TB Storage</li>
+              <li>✔ 24/7 Dedicated Support</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="py-5" id="contact">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4">Get in Touch</h2>
+      <p class="mb-5">We'd love to hear from you! Send us a message and we'll respond shortly.</p>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your Name">
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Your Email">
+              </div>
+            </div>
+            <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn btn-primary px-5">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <p>© 2025 BrandName. All rights reserved.</p>
+      <div>
+        <a href="#" class="text-secondary mx-2"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-secondary mx-2"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-secondary mx-2"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // GazeCloud API Integration
+    let currentScrollSpeed = 0;
+    let currentScrollDirection = null;
+    let scrollAnimationFrame = null;
+    let lastGazeData = null;
+    let isCalibrated = false; // Track calibration status
+    
+    function PlotGaze(GazeData) {
+      // Don't show bubble or process gaze until calibrated
+      if (!isCalibrated) {
+        return;
+      }
+      
+      // Store the most recent gaze data
+      lastGazeData = GazeData;
+      
+      // Ensure we have valid gaze coordinates
+      var x = GazeData.GazeX;
+      var y = GazeData.GazeY;
+      
+      // Update display data with SCROLL DEBUG info
+      document.getElementById("GazeData").innerHTML = "<strong>Gaze:</strong> X: " + Math.round(x) + 
+        " Y: " + Math.round(y) + " State: " + GazeData.state + 
+        "<br><strong>ViewportY:</strong> " + Math.round(y) + " / " + window.innerHeight + 
+        "<br><strong>Scroll:</strong> " + Math.round(window.pageYOffset);
+        
+      document.getElementById("HeadPhoseData").innerHTML = "<strong>Head Position:</strong> X: " + 
+        Math.round(GazeData.HeadX) + " Y: " + Math.round(GazeData.HeadY) + " Z: " + Math.round(GazeData.HeadZ);
+        
+      document.getElementById("HeadRotData").innerHTML = "<strong>Head Rotation:</strong> Yaw: " + 
+        Math.round(GazeData.HeadYaw) + " Pitch: " + Math.round(GazeData.HeadPitch) + " Roll: " + Math.round(GazeData.HeadRoll);
+      
+      var gaze = document.getElementById("gaze");
+      
+      if (gaze) {
+        // Position bubble at viewport coordinates with smooth transition
+        gaze.style.left = x - 50 + "px"; // Center horizontally (50px is half the width)
+        gaze.style.top = y - 50 + "px";  // Center vertically (50px is half the height)
+        gaze.style.position = 'fixed';   // Use fixed positioning for viewport
+        
+        // Show bubble and handle scrolling for state 0 (good) and state 1 (acceptable)
+        if (GazeData.state === 0 || GazeData.state === 1) {
+          gaze.style.display = 'block';
+          
+          // BUBBLE EDGE DETECTION
+          // Bubble is 100px wide/tall, centered at x,y (so edges are ±50px from center)
+          const bubbleRadius = 50;
+          const bubbleTop = y - bubbleRadius;      // Top edge of bubble
+          const bubbleBottom = y + bubbleRadius;    // Bottom edge of bubble
+          
+          // Define scroll trigger zones (when bubble TOUCHES these areas)
+          const scrollTopZone = 100;       // Top zone height in pixels
+          const scrollBottomZone = 100;    // Bottom zone height in pixels
+          
+          // Calculate scroll speed and direction based on bubble edge position
+          let scrollSpeed = 0;
+          let scrollDirection = null;
+          
+          // Scroll UP when BUBBLE TOP EDGE touches the top zone
+          if (bubbleTop < scrollTopZone) {
+            // Calculate how far the bubble has penetrated into the zone
+            const penetration = scrollTopZone - bubbleTop;
+            const maxPenetration = scrollTopZone; // Maximum possible penetration
+            const penetrationRatio = Math.min(penetration / maxPenetration, 1);
+            scrollSpeed = Math.max(3, Math.min(25, 20 * penetrationRatio));
+            scrollDirection = 'up';
+            document.body.classList.add('scrolling-up');
+            document.body.classList.remove('scrolling-down');
+            console.log(`🔼 BUBBLE TOP at ${Math.round(bubbleTop)}px touching TOP zone (${scrollTopZone}px), penetration=${Math.round(penetration)}px, ratio=${penetrationRatio.toFixed(2)}, speed=${Math.round(scrollSpeed)}`);
+          } 
+          // Scroll DOWN when BUBBLE BOTTOM EDGE touches the bottom zone
+          else if (bubbleBottom > (window.innerHeight - scrollBottomZone)) {
+            // Calculate how far the bubble has penetrated into the zone
+            const bottomZoneStart = window.innerHeight - scrollBottomZone;
+            const penetration = bubbleBottom - bottomZoneStart;
+            const maxPenetration = scrollBottomZone; // Maximum possible penetration
+            const penetrationRatio = Math.min(penetration / maxPenetration, 1);
+            scrollSpeed = Math.max(3, Math.min(25, 20 * penetrationRatio));
+            scrollDirection = 'down';
+            document.body.classList.add('scrolling-down');
+            document.body.classList.remove('scrolling-up');
+            console.log(`🔽 BUBBLE BOTTOM at ${Math.round(bubbleBottom)}px touching BOTTOM zone (starts at ${bottomZoneStart}px), penetration=${Math.round(penetration)}px, ratio=${penetrationRatio.toFixed(2)}, speed=${Math.round(scrollSpeed)}`);
+          } 
+          // Stop scrolling when bubble is in the middle (not touching either zone)
+          else {
+            scrollSpeed = 0;
+            scrollDirection = null;
+            document.body.classList.remove('scrolling-up', 'scrolling-down');
+          }
+          
+          // Update current scroll parameters
+          currentScrollSpeed = scrollSpeed;
+          currentScrollDirection = scrollDirection;
+          
+          // Start scrolling animation if not already running
+          if (!scrollAnimationFrame && (scrollSpeed > 0 && scrollDirection)) {
+            startScrollAnimation();
+          }
+        } else {
+          // If gaze is lost, hide the bubble and stop scrolling
+          gaze.style.display = 'none';
+          document.body.classList.remove('scrolling-up', 'scrolling-down');
+          stopScrolling();
+        }
+      }
+    }
+    
+    function startScrollAnimation() {
+      function animate() {
+        // Check if we should continue scrolling
+        if (currentScrollSpeed === 0 || !currentScrollDirection) {
+          stopScrolling();
+          return;
+        }
+        
+        // Check if we've reached document boundaries
+        const atTop = window.pageYOffset <= 0;
+        const atBottom = window.pageYOffset + window.innerHeight >= document.body.scrollHeight - 1;
+        
+        // Stop scrolling at boundaries
+        if ((currentScrollDirection === 'up' && atTop) || (currentScrollDirection === 'down' && atBottom)) {
+          console.log(`⛔ Reached ${currentScrollDirection === 'up' ? 'TOP' : 'BOTTOM'} boundary`);
+          stopScrolling();
+          return;
+        }
+        
+        // Apply scrolling
+        if (currentScrollDirection === 'up') {
+          window.scrollBy({
+            top: -currentScrollSpeed,
+            behavior: 'auto'
+          });
+        } else if (currentScrollDirection === 'down') {
+          window.scrollBy({
+            top: currentScrollSpeed,
+            behavior: 'auto'
+          });
+        }
+        
+        // Continue animation loop
+        scrollAnimationFrame = requestAnimationFrame(animate);
+      }
+      
+      // Start the animation
+      scrollAnimationFrame = requestAnimationFrame(animate);
+    }
+    
+    function stopScrolling() {
+      if (scrollAnimationFrame) {
+        cancelAnimationFrame(scrollAnimationFrame);
+        scrollAnimationFrame = null;
+      }
+      currentScrollSpeed = 0;
+      currentScrollDirection = null;
+    }
+    
+    // Set callbacks
+    window.addEventListener("load", function() {
+      GazeCloudAPI.OnCalibrationComplete = function() { 
+        console.log('✅ Gaze Calibration Complete - Ready to scroll!');
+        isCalibrated = true; // Enable bubble and scrolling
+        document.body.classList.remove('calibrating');
+      }
+      
+      GazeCloudAPI.OnCamDenied = function() { 
+        console.log('❌ Camera access denied');
+        isCalibrated = false;
+        document.body.classList.remove('calibrating');
+        alert('Camera access was denied. Eye tracking requires camera permission.');
+      }
+      
+      GazeCloudAPI.OnError = function(msg) { 
+        console.log('⚠️ Error: ' + msg);
+        isCalibrated = false;
+        document.body.classList.remove('calibrating');
+      }
+      
+      // Force stop scrolling when tracking stops
+      GazeCloudAPI.OnStopGazeFlow = function() {
+        console.log('⛔ Eye tracking stopped');
+        isCalibrated = false; // Disable bubble and scrolling
+        stopScrolling();
+        document.body.classList.remove('scrolling-up', 'scrolling-down');
+        // Hide the bubble
+        var gaze = document.getElementById("gaze");
+        if (gaze) {
+          gaze.style.display = 'none';
+        }
+      }
+      
+      GazeCloudAPI.UseClickRecalibration = true;
+      GazeCloudAPI.OnResult = PlotGaze;
+    });
+    
+    // Add calibrating class when starting eye tracking
+    function startTracking() {
+      // Reset any existing scrolling
+      stopScrolling();
+      isCalibrated = false; // Reset calibration status
+      document.body.classList.add('calibrating');
+      // Hide bubble during calibration
+      var gaze = document.getElementById("gaze");
+      if (gaze) {
+        gaze.style.display = 'none';
+      }
+      GazeCloudAPI.StartEyeTracking();
+    }
+  </script>
+</body>
+</html>

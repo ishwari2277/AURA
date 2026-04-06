@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page | Bootstrap with Eye Tracking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+  <style>
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    .hero {
+      background: linear-gradient(120deg, #4f46e5, #3b82f6);
+      color: white;
+      padding: 120px 0;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+    .feature-icon {
+      font-size: 40px;
+      color: #3b82f6;
+    }
+    .pricing {
+      background-color: #f9fafb;
+      padding: 80px 0;
+    }
+    .pricing-card {
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    footer {
+      background-color: #111827;
+      color: #9ca3af;
+      padding: 40px 0;
+    }
+    
+    /* Eye Tracking Styles */
+    #gaze {
+      position: fixed;  /* Fixed to viewport, not absolute */
+      display: none;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: solid 3px #3b82f6;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.3) 50%, rgba(59, 130, 246, 0.1) 70%);
+      box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.8);
+      pointer-events: none; /* Bubble itself doesn't block clicks */
+      z-index: 999999;
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+    
+    /* Center dot for precise clicking */
+    #gaze::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px;
+      height: 10px;
+      background: #3b82f6;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+    }
+    
+    /* Keep normal cursor visible when eye tracking is active */
+    /* Users can use both mouse and eyes simultaneously */
+    
+    /* Virtual cursor that follows the bubble */
+    #virtual-cursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.8);
+      border: 2px solid white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      z-index: 999998;
+      display: none;
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+    
+    /* Cursor click animation - color only (transform handled in JS) */
+    #virtual-cursor.clicking {
+      background: rgba(79, 70, 229, 1);
+    }
+    
+    /* Scroll zones - visual indicators for scroll trigger areas */
+    .scroll-zone-top, .scroll-zone-bottom {
+      position: fixed;
+      left: 0;
+      width: 100%;
+      height: var(--scroll-zone-size, 100px); /* Dynamic size */
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0;
+      transition: opacity 0.3s ease, height 0.3s ease;
+    }
+    
+    .scroll-zone-top {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(255,0,0,0.3), transparent);
+      border-bottom: 2px dashed rgba(255,0,0,0.5);
+    }
+    
+    .scroll-zone-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(0,255,0,0.3), transparent);
+      border-top: 2px dashed rgba(0,255,0,0.5);
+    }
+    
+    .scrolling-up .scroll-zone-top,
+    .scrolling-down .scroll-zone-bottom {
+      opacity: 0.8;
+    }
+    
+    /* Eye Tracking Control Panel */
+    .eye-tracking-panel {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      max-width: 320px;
+      max-height: calc(100vh - 100px);
+      overflow-y: auto;
+    }
+    
+    /* Hide navbar and control panel during calibration */
+    body.calibrating .navbar,
+    body.calibrating .eye-tracking-panel {
+      display: none !important;
+    }
+    
+    .eye-tracking-panel h6 {
+      margin-bottom: 15px;
+      color: #111827;
+      font-weight: 600;
+    }
+    
+    .eye-tracking-panel button {
+      margin: 5px 0;
+    }
+    
+    .gaze-data {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9fafb;
+      border-radius: 6px;
+    }
+    
+    .gaze-data p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Zone Indicators -->
+  <div class="scroll-zone-top"></div>
+  <div class="scroll-zone-bottom"></div>
+
+  <!-- Eye Tracking Control Panel -->
+  <div class="eye-tracking-panel">
+    <h6><i class="bi bi-eye"></i> Eye Tracking</h6>
+    <button class="btn btn-success btn-sm w-100" onclick="startTracking();">
+      <i class="bi bi-play-fill"></i> Start Tracking
+    </button>
+    <button class="btn btn-danger btn-sm w-100" onclick="GazeCloudAPI.StopEyeTracking();">
+      <i class="bi bi-stop-fill"></i> Stop Tracking
+    </button>
+    
+    <!-- Settings -->
+    <div class="mt-3" style="font-size: 0.85rem;">
+      <label style="color: #111827; font-weight: 600;">⚙️ Settings</label>
+      
+      <div class="form-check mt-2">
+        <input class="form-check-input" type="checkbox" id="enableHover" checked onchange="toggleHoverMode()">
+        <label class="form-check-label" for="enableHover">
+          Enable Hover Effects
+        </label>
+      </div>
+      
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="enableClick" checked onchange="toggleClickMode()">
+        <label class="form-check-label" for="enableClick">
+          Dwell to Click
+        </label>
+      </div>
+      
+      <div class="mt-2">
+        <label for="dwellTime" style="display: block; margin-bottom: 3px;">
+          Dwell Time: <span id="dwellTimeValue">2.0</span>s
+        </label>
+        <input type="range" class="form-range" id="dwellTime" min="0.5" max="5" step="0.5" value="2" 
+               oninput="updateDwellTime(this.value)" style="height: 6px;">
+      </div>
+      
+      <div class="mt-2">
+        <label for="scrollZoneSize" style="display: block; margin-bottom: 3px;">
+          Scroll Zone: <span id="scrollZoneValue">100</span>px
+        </label>
+        <input type="range" class="form-range" id="scrollZoneSize" min="50" max="300" step="10" value="100" 
+               oninput="updateScrollZone(this.value)" style="height: 6px;">
+      </div>
+      
+      <div class="mt-2">
+        <label for="scrollSpeed" style="display: block; margin-bottom: 3px;">
+          Scroll Speed: <span id="scrollSpeedValue">20</span>
+        </label>
+        <input type="range" class="form-range" id="scrollSpeed" min="5" max="50" step="5" value="20" 
+               oninput="updateScrollSpeed(this.value)" style="height: 6px;">
+      </div>
+    </div>
+    
+    <div class="gaze-data mt-3">
+      <p id="GazeData"><strong>Gaze:</strong> Not tracking</p>
+      <p id="HoverElement" style="font-size: 0.75rem; color: #3b82f6; margin-bottom: 5px;"><strong>Hovering:</strong> None</p>
+      <div id="DwellProgress" style="display: none; margin-top: 8px;">
+        <div style="font-size: 0.75rem; margin-bottom: 3px; color: #6b7280;">
+          <strong>Dwell:</strong> <span id="DwellPercent">0</span>%
+        </div>
+        <div style="background: #e5e7eb; border-radius: 10px; height: 8px; overflow: hidden;">
+          <div id="DwellBar" style="background: linear-gradient(90deg, #3b82f6, #8b5cf6); height: 100%; width: 0%; transition: width 0.1s linear;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gaze Indicator -->
+  <div id="gaze"></div>
+  
+  <!-- Virtual Cursor -->
+  <div id="virtual-cursor"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">BrandName</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Welcome to Our Landing Page</h1>
+      <p class="lead mt-3">Empower your business with modern digital solutions.</p>
+      <a href="#pricing" class="btn btn-light btn-lg mt-4">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-5" id="features">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Our Features</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="feature-icon mb-3"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h5>Fast & Reliable</h5>
+            <p>Experience blazing-fast performance powered by cutting-edge technology.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="feature-icon mb-3"><i class="bi bi-shield-check"></i></div>
+            <h5>Secure</h5>
+            <p>Top-notch security ensures your data and privacy are always protected.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="feature-icon mb-3"><i class="bi bi-graph-up-arrow"></i></div>
+            <h5>Scalable</h5>
+            <p>Grow your business seamlessly with our scalable solutions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-light py-5" id="testimonials">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">What Our Clients Say</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4">
+            <p>"Amazing product! Our team productivity doubled within weeks."</p>
+            <h6 class="mt-3 fw-bold">– Sarah Lee</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4">
+            <p>"The best experience we've had with any service provider."</p>
+            <h6 class="mt-3 fw-bold">– John Smith</h6>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4">
+            <p>"Support team is fantastic, always ready to help us out."</p>
+            <h6 class="mt-3 fw-bold">– Priya Sharma</h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="pricing" id="pricing">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5">Choose Your Plan</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="card pricing-card p-4">
+            <h5>Basic</h5>
+            <h2 class="my-3">$9<span class="fs-6">/mo</span></h2>
+            <ul class="list-unstyled">
+              <li>✔ 5 Projects</li>
+              <li>✔ 10GB Storage</li>
+              <li>✔ Email Support</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Get Started</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card pricing-card p-4 border-primary border-2">
+            <h5 class="text-primary">Pro</h5>
+            <h2 class="my-3">$19<span class="fs-6">/mo</span></h2>
+            <ul class="list-unstyled">
+              <li>✔ 20 Projects</li>
+              <li>✔ 100GB Storage</li>
+              <li>✔ Priority Support</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Buy Now</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card pricing-card p-4">
+            <h5>Enterprise</h5>
+            <h2 class="my-3">$49<span class="fs-6">/mo</span></h2>
+            <ul class="list-unstyled">
+              <li>✔ Unlimited Projects</li>
+              <li>✔ 1TB Storage</li>
+              <li>✔ 24/7 Dedicated Support</li>
+            </ul>
+            <a href="#" class="btn btn-primary mt-3">Contact Sales</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="py-5" id="contact">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-4">Get in Touch</h2>
+      <p class="mb-5">We'd love to hear from you! Send us a message and we'll respond shortly.</p>
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <form>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your Name">
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Your Email">
+              </div>
+            </div>
+            <textarea class="form-control mb-3" rows="4" placeholder="Your Message"></textarea>
+            <button type="submit" class="btn btn-primary px-5">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <p>© 2025 BrandName. All rights reserved.</p>
+      <div>
+        <a href="#" class="text-secondary mx-2"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-secondary mx-2"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="text-secondary mx-2"><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // ============================================
+    // CONFIGURABLE SETTINGS (No hardcoded values)
+    // ============================================
+    
+    // Scroll settings
+    let scrollZoneSize = 100;        // Configurable: scroll trigger zone size (pixels)
+    let scrollSpeedMultiplier = 20;  // Configurable: scroll speed multiplier
+    let minScrollSpeed = 3;          // Configurable: minimum scroll speed
+    let maxScrollSpeed = 25;         // Configurable: maximum scroll speed
+    
+    // Click/Dwell settings
+    let dwellDuration = 2000;        // Configurable: 2 seconds dwell time for click (milliseconds)
+    let hoverEnabled = true;         // Configurable: hover detection on/off
+    let clickEnabled = true;         // Configurable: dwell-to-click on/off
+    
+    // Bubble settings
+    let bubbleRadius = 50;           // Half of bubble size (100px / 2)
+    
+    // Internal state variables (don't modify these)
+    let currentScrollSpeed = 0;
+    let currentScrollDirection = null;
+    let scrollAnimationFrame = null;
+    let lastGazeData = null;
+    let isCalibrated = false;
+    let currentHoveredElement = null;
+    let dwellStartTime = null;
+    let lastCursorX = 0;
+    let lastCursorY = 0;
+    let lastScrollCheckTime = 0;
+    let scrollCheckInterval = 100; // Check scroll every 100ms instead of every frame
+    let lastHoverCheckTime = 0;
+    let hoverCheckInterval = 50; // Check hover every 50ms (faster than scroll for responsiveness)
+    let lastDisplayUpdateTime = 0;
+    let displayUpdateInterval = 200; // Update display every 200ms (5 times per second)
+    
+    function PlotGaze(GazeData) {
+      // Early return if not calibrated (silent - no logging)
+      if (!isCalibrated) {
+        return;
+      }
+      
+      // Store the most recent gaze data
+      lastGazeData = GazeData;
+      
+      // Ensure we have valid gaze coordinates
+      var x = GazeData.GazeX;
+      var y = GazeData.GazeY;
+      
+      // Store cursor position for hover/click detection
+      lastCursorX = x;
+      lastCursorY = y;
+      
+      // Update display data less frequently (every 200ms instead of every frame)
+      const displayNow = Date.now();
+      if (displayNow - lastDisplayUpdateTime > displayUpdateInterval) {
+        lastDisplayUpdateTime = displayNow;
+        document.getElementById("GazeData").innerHTML = "<strong>Gaze:</strong> X: " + Math.round(x) + 
+          " Y: " + Math.round(y) + " State: " + GazeData.state + 
+          "<br><strong>Calibrated:</strong> " + (isCalibrated ? 'YES ✅' : 'NO ❌') +
+          "<br><strong>ViewportY:</strong> " + Math.round(y) + " / " + window.innerHeight + 
+          "<br><strong>Scroll:</strong> " + Math.round(window.pageYOffset);
+      }
+      
+      var gaze = document.getElementById("gaze");
+      var virtualCursor = document.getElementById("virtual-cursor");
+      
+      if (!gaze) {
+        console.error('❌ ERROR: Bubble element #gaze not found!');
+        return;
+      }
+      
+      // Position bubble using GPU-accelerated transform (better performance)
+      gaze.style.transform = `translate(${x - 50}px, ${y - 50}px)`; // Center the 100px bubble
+      gaze.style.position = 'fixed';   // Use fixed positioning for viewport
+      
+      // Position virtual cursor at gaze center using transform
+      if (virtualCursor) {
+        virtualCursor.style.transform = `translate(${x - 10}px, ${y - 10}px)`; // Center the 20px cursor
+        virtualCursor.style.display = 'block';
+      }
+      
+      // Show bubble and handle scrolling for state 0 (good) and state 1 (acceptable)
+      if (GazeData.state === 0 || GazeData.state === 1) {
+        gaze.style.display = 'block';
+          
+          const now = Date.now();
+          
+          // OPTIMIZED HOVER/CLICK DETECTION - Only check every 50ms
+          if ((hoverEnabled || clickEnabled) && now - lastHoverCheckTime > hoverCheckInterval) {
+            lastHoverCheckTime = now;
+            handleHoverAndClick(x, y);
+          }
+          
+          // OPTIMIZED SCROLL DETECTION - Only check every 100ms instead of every frame
+          if (now - lastScrollCheckTime > scrollCheckInterval) {
+            lastScrollCheckTime = now;
+            
+            // BUBBLE EDGE DETECTION (using configurable values)
+            const bubbleTop = y - bubbleRadius;
+            const bubbleBottom = y + bubbleRadius;
+            
+            // Calculate scroll speed and direction based on bubble edge position
+            let scrollSpeed = 0;
+            let scrollDirection = null;
+            
+            // Scroll UP when BUBBLE TOP EDGE touches the top zone
+            if (bubbleTop < scrollZoneSize) {
+              const penetration = scrollZoneSize - bubbleTop;
+              const penetrationRatio = Math.min(penetration / scrollZoneSize, 1);
+              scrollSpeed = Math.max(minScrollSpeed, Math.min(maxScrollSpeed, scrollSpeedMultiplier * penetrationRatio));
+              scrollDirection = 'up';
+              document.body.classList.add('scrolling-up');
+              document.body.classList.remove('scrolling-down');
+            } 
+            // Scroll DOWN when BUBBLE BOTTOM EDGE touches the bottom zone
+            else if (bubbleBottom > (window.innerHeight - scrollZoneSize)) {
+              const bottomZoneStart = window.innerHeight - scrollZoneSize;
+              const penetration = bubbleBottom - bottomZoneStart;
+              const penetrationRatio = Math.min(penetration / scrollZoneSize, 1);
+              scrollSpeed = Math.max(minScrollSpeed, Math.min(maxScrollSpeed, scrollSpeedMultiplier * penetrationRatio));
+              scrollDirection = 'down';
+              document.body.classList.add('scrolling-down');
+              document.body.classList.remove('scrolling-up');
+            } 
+            // Stop scrolling when bubble is in the middle
+            else {
+              scrollSpeed = 0;
+              scrollDirection = null;
+              document.body.classList.remove('scrolling-up', 'scrolling-down');
+            }
+            
+            // Update current scroll parameters
+            currentScrollSpeed = scrollSpeed;
+            currentScrollDirection = scrollDirection;
+            
+            // Start scrolling animation if not already running
+            if (!scrollAnimationFrame && (scrollSpeed > 0 && scrollDirection)) {
+              startScrollAnimation();
+            }
+          }
+      } else {
+        // If gaze is lost, hide the bubble and stop scrolling
+        gaze.style.display = 'none';
+        document.body.classList.remove('scrolling-up', 'scrolling-down');
+        stopScrolling();
+      }
+    }
+    
+    function startScrollAnimation() {
+      function animate() {
+        // Check if we should continue scrolling
+        if (currentScrollSpeed === 0 || !currentScrollDirection) {
+          stopScrolling();
+          return;
+        }
+        
+        // Check if we've reached document boundaries
+        const atTop = window.pageYOffset <= 0;
+        const atBottom = window.pageYOffset + window.innerHeight >= document.body.scrollHeight - 1;
+        
+        // Stop scrolling at boundaries
+        if ((currentScrollDirection === 'up' && atTop) || (currentScrollDirection === 'down' && atBottom)) {
+          console.log(`⛔ Reached ${currentScrollDirection === 'up' ? 'TOP' : 'BOTTOM'} boundary`);
+          stopScrolling();
+          return;
+        }
+        
+        // Apply scrolling
+        if (currentScrollDirection === 'up') {
+          window.scrollBy({
+            top: -currentScrollSpeed,
+            behavior: 'auto'
+          });
+        } else if (currentScrollDirection === 'down') {
+          window.scrollBy({
+            top: currentScrollSpeed,
+            behavior: 'auto'
+          });
+        }
+        
+        // Continue animation loop
+        scrollAnimationFrame = requestAnimationFrame(animate);
+      }
+      
+      // Start the animation
+      scrollAnimationFrame = requestAnimationFrame(animate);
+    }
+    
+    function stopScrolling() {
+      if (scrollAnimationFrame) {
+        cancelAnimationFrame(scrollAnimationFrame);
+        scrollAnimationFrame = null;
+      }
+      currentScrollSpeed = 0;
+      currentScrollDirection = null;
+    }
+    
+    // Hover and Click functionality
+    function handleHoverAndClick(x, y) {
+      // Get element at gaze position
+      const element = document.elementFromPoint(x, y);
+      
+      if (!element) {
+        clearHover();
+        return;
+      }
+      
+      // Update hover display only when element changes (not every frame)
+      if (element !== currentHoveredElement) {
+        const elementInfo = getElementInfo(element);
+        document.getElementById("HoverElement").innerHTML = "<strong>Hovering:</strong> " + elementInfo;
+      }
+      
+      // Handle hover effects
+      if (hoverEnabled) {
+        if (element !== currentHoveredElement) {
+          // Remove hover from previous element
+          clearHover();
+          
+          // Add hover to new element
+          currentHoveredElement = element;
+          simulateHover(element, true);
+          
+          // Reset dwell timer when moving to new element
+          dwellStartTime = null;
+        }
+      }
+      
+      // Handle dwell-to-click
+      if (clickEnabled && element === currentHoveredElement) {
+        const now = Date.now();
+        
+        if (!dwellStartTime) {
+          dwellStartTime = now;
+        }
+        
+        const dwellTime = now - dwellStartTime;
+        const progress = Math.min(dwellTime / dwellDuration, 1);
+        const progressPercent = Math.round(progress * 100);
+        
+        // Show dwell progress bar
+        const dwellProgressDiv = document.getElementById("DwellProgress");
+        const dwellBar = document.getElementById("DwellBar");
+        const dwellPercent = document.getElementById("DwellPercent");
+        
+        if (dwellProgressDiv && dwellBar && dwellPercent) {
+          dwellProgressDiv.style.display = 'block';
+          dwellBar.style.width = progressPercent + '%';
+          dwellPercent.textContent = progressPercent;
+        }
+        
+        // Show progress on virtual cursor (scale effect + color change)
+        const virtualCursor = document.getElementById("virtual-cursor");
+        if (virtualCursor && dwellTime < dwellDuration) {
+          const scale = 1 + progress * 0.8;
+          virtualCursor.style.transform = `translate(${x - 10}px, ${y - 10}px) scale(${scale})`;
+          const r = Math.round(59 + progress * 20);
+          const g = Math.round(130 - progress * 60);
+          virtualCursor.style.background = `rgba(${r}, ${g}, 246, ${0.8 + progress * 0.2})`;
+        }
+        
+        // Trigger click after dwell duration
+        if (dwellTime >= dwellDuration) {
+          performClick(element, x, y);
+          dwellStartTime = null; // Reset timer
+          
+          // Visual feedback - scale down + color change
+          if (virtualCursor) {
+            virtualCursor.style.transform = `translate(${x - 10}px, ${y - 10}px) scale(0.8)`;
+            virtualCursor.classList.add('clicking');
+            setTimeout(() => {
+              virtualCursor.style.transform = `translate(${x - 10}px, ${y - 10}px) scale(1)`;
+              virtualCursor.classList.remove('clicking');
+            }, 200);
+          }
+          
+          // Hide progress bar after click
+          if (dwellProgressDiv) {
+            setTimeout(() => {
+              dwellProgressDiv.style.display = 'none';
+            }, 300);
+          }
+        }
+      } else {
+        // Reset dwell timer if click is disabled or element changed
+        dwellStartTime = null;
+        
+        // Hide dwell progress bar
+        const dwellProgressDiv = document.getElementById("DwellProgress");
+        if (dwellProgressDiv) {
+          dwellProgressDiv.style.display = 'none';
+        }
+        
+        // Reset virtual cursor (keep position, reset scale)
+        const virtualCursor = document.getElementById("virtual-cursor");
+        if (virtualCursor) {
+          virtualCursor.style.transform = `translate(${lastCursorX - 10}px, ${lastCursorY - 10}px) scale(1)`;
+          virtualCursor.style.background = 'rgba(59, 130, 246, 0.8)';
+        }
+      }
+    }
+    
+    // Cache element info to reduce string operations
+    let lastElementInfo = "";
+    let lastElementInfoElement = null;
+    
+    function getElementInfo(element) {
+      if (!element) return "None";
+      
+      // Return cached info if same element
+      if (element === lastElementInfoElement) {
+        return lastElementInfo;
+      }
+      
+      let info = element.tagName;
+      
+      if (element.id) {
+        info += "#" + element.id;
+      }
+      
+      if (element.className && typeof element.className === 'string') {
+        const classes = element.className.split(' ').slice(0, 2).join('.');
+        if (classes) info += "." + classes;
+      }
+      
+      // Show if it's clickable
+      const isClickable = element.tagName === 'A' || element.tagName === 'BUTTON' || 
+                         element.onclick || element.style.cursor === 'pointer';
+      if (isClickable) {
+        info += " [CLICKABLE]";
+      }
+      
+      // Cache the result
+      lastElementInfoElement = element;
+      lastElementInfo = info;
+      
+      return info;
+    }
+    
+    function simulateHover(element, add) {
+      if (!element) return;
+      
+      if (add) {
+        // Trigger mouseenter event
+        const event = new MouseEvent('mouseenter', {
+          view: window,
+          bubbles: true,
+          cancelable: true
+        });
+        element.dispatchEvent(event);
+        
+        // Add a class to simulate hover state
+        element.classList.add('gaze-hover');
+        
+        // Apply CSS hover-like effect
+        element.style.outline = '2px solid rgba(59, 130, 246, 0.5)';
+        element.style.outlineOffset = '2px';
+      } else {
+        // Trigger mouseleave event
+        const event = new MouseEvent('mouseleave', {
+          view: window,
+          bubbles: true,
+          cancelable: true
+        });
+        element.dispatchEvent(event);
+        
+        // Remove hover class and styles
+        element.classList.remove('gaze-hover');
+        element.style.outline = '';
+        element.style.outlineOffset = '';
+      }
+    }
+    
+    function clearHover() {
+      if (currentHoveredElement) {
+        simulateHover(currentHoveredElement, false);
+        currentHoveredElement = null;
+      }
+      dwellStartTime = null;
+    }
+    
+    function performClick(element, x, y) {
+      if (!element) return;
+      
+      console.log('🖱️ CLICK on', getElementInfo(element));
+      
+      // Create and dispatch click event
+      const clickEvent = new MouseEvent('click', {
+        view: window,
+        bubbles: true,
+        cancelable: true,
+        clientX: x,
+        clientY: y
+      });
+      
+      element.dispatchEvent(clickEvent);
+      
+      // For links, also trigger navigation
+      if (element.tagName === 'A' && element.href) {
+        const href = element.getAttribute('href');
+        if (href && href !== '#' && !element.target) {
+          // Smooth scroll for anchor links
+          if (href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        }
+      }
+      
+      // Visual feedback
+      element.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        element.style.transform = '';
+      }, 100);
+    }
+    
+    function toggleHoverMode() {
+      hoverEnabled = document.getElementById('enableHover').checked;
+      if (!hoverEnabled) {
+        clearHover();
+      }
+      console.log('Hover mode:', hoverEnabled ? 'ON' : 'OFF');
+    }
+    
+    function toggleClickMode() {
+      clickEnabled = document.getElementById('enableClick').checked;
+      if (!clickEnabled) {
+        dwellStartTime = null;
+      }
+      console.log('Click mode:', clickEnabled ? 'ON' : 'OFF');
+    }
+    
+    // Set callbacks and initialize on page load
+    window.addEventListener("load", function() {
+      // Set initial CSS variable for scroll zones
+      document.documentElement.style.setProperty('--scroll-zone-size', scrollZoneSize + 'px');
+      
+      // Log initial settings
+      console.log('⚙️ Initial Settings:');
+      console.log('  - Dwell Time:', dwellDuration + 'ms');
+      console.log('  - Scroll Zone:', scrollZoneSize + 'px');
+      console.log('  - Scroll Speed:', scrollSpeedMultiplier);
+      console.log('  - Hover Enabled:', hoverEnabled);
+      console.log('  - Click Enabled:', clickEnabled);
+      
+      // Setup GazeCloud API callbacks
+      GazeCloudAPI.OnCalibrationComplete = function() { 
+        console.log('✅ Gaze Calibration Complete - Ready to scroll!');
+        isCalibrated = true; // Enable bubble and scrolling
+        console.log('🔵 isCalibrated flag set to:', isCalibrated);
+        document.body.classList.remove('calibrating');
+        // Note: Not hiding cursor anymore - users can use both mouse and eyes
+        
+        // Update UI to show calibration status
+        const calibrationStatus = document.getElementById('calibrationStatus');
+        if (calibrationStatus) {
+          calibrationStatus.textContent = 'YES ✅';
+          calibrationStatus.style.color = '#28a745';
+        }
+      }
+      
+      GazeCloudAPI.OnCamDenied = function() { 
+        console.log('❌ Camera access denied');
+        isCalibrated = false;
+        document.body.classList.remove('calibrating');
+        alert('Camera access was denied. Eye tracking requires camera permission.');
+      }
+      
+      GazeCloudAPI.OnError = function(msg) { 
+        console.log('⚠️ Error: ' + msg);
+        isCalibrated = false;
+        document.body.classList.remove('calibrating');
+      }
+      
+      // Force stop scrolling when tracking stops
+      GazeCloudAPI.OnStopGazeFlow = function() {
+        console.log('⛔ Eye tracking stopped');
+        isCalibrated = false; // Disable bubble and scrolling
+        stopScrolling();
+        clearHover(); // Clear any hover effects
+        document.body.classList.remove('scrolling-up', 'scrolling-down');
+        // Hide the bubble and virtual cursor
+        var gaze = document.getElementById("gaze");
+        if (gaze) {
+          gaze.style.display = 'none';
+        }
+        var virtualCursor = document.getElementById("virtual-cursor");
+        if (virtualCursor) {
+          virtualCursor.style.display = 'none';
+        }
+      }
+      
+      GazeCloudAPI.UseClickRecalibration = true;
+      GazeCloudAPI.OnResult = PlotGaze;
+    });
+    
+    // Add calibrating class when starting eye tracking
+    function startTracking() {
+      // Reset any existing scrolling and hover
+      stopScrolling();
+      clearHover();
+      isCalibrated = false; // Reset calibration status
+      document.body.classList.add('calibrating');
+      // Hide bubble and virtual cursor during calibration
+      var gaze = document.getElementById("gaze");
+      if (gaze) {
+        gaze.style.display = 'none';
+      }
+      var virtualCursor = document.getElementById("virtual-cursor");
+      if (virtualCursor) {
+        virtualCursor.style.display = 'none';
+      }
+      GazeCloudAPI.StartEyeTracking();
+    }
+    
+    // Keyboard shortcut for clicking (Spacebar)
+    document.addEventListener('keydown', function(e) {
+      if (e.code === 'Space' && isCalibrated && currentHoveredElement) {
+        e.preventDefault();
+        performClick(currentHoveredElement, lastCursorX, lastCursorY);
+        const virtualCursor = document.getElementById("virtual-cursor");
+        if (virtualCursor) {
+          virtualCursor.classList.add('clicking');
+          setTimeout(() => virtualCursor.classList.remove('clicking'), 200);
+        }
+      }
+    });
+    
+    // ============================================
+    // CONFIGURATION UPDATE FUNCTIONS
+    // ============================================
+    
+    function updateDwellTime(value) {
+      dwellDuration = parseFloat(value) * 1000; // Convert seconds to milliseconds
+      document.getElementById('dwellTimeValue').textContent = parseFloat(value).toFixed(1);
+      console.log('✅ Dwell time updated to:', dwellDuration + 'ms');
+    }
+    
+    function updateScrollZone(value) {
+      scrollZoneSize = parseInt(value);
+      document.getElementById('scrollZoneValue').textContent = value;
+      
+      // Update CSS variable for visual zones
+      document.documentElement.style.setProperty('--scroll-zone-size', scrollZoneSize + 'px');
+      
+      console.log('✅ Scroll zone updated to:', scrollZoneSize + 'px');
+    }
+    
+    function updateScrollSpeed(value) {
+      scrollSpeedMultiplier = parseInt(value);
+      document.getElementById('scrollSpeedValue').textContent = value;
+      console.log('✅ Scroll speed updated to:', scrollSpeedMultiplier);
+    }
+  </script>
+</body>
+</html>

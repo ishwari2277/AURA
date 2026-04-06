@@ -1,0 +1,26 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="64" cy="64" r="60" fill="url(#grad)"/>
+  
+  <!-- Eye Shape -->
+  <ellipse cx="64" cy="64" rx="45" ry="28" fill="white"/>
+  
+  <!-- Iris -->
+  <circle cx="64" cy="64" r="18" fill="#3b82f6"/>
+  
+  <!-- Pupil -->
+  <circle cx="64" cy="64" r="9" fill="#1e3a8a"/>
+  
+  <!-- Light Reflection -->
+  <circle cx="58" cy="58" r="5" fill="white" opacity="0.8"/>
+  
+  <!-- Eye Outline -->
+  <ellipse cx="64" cy="64" rx="45" ry="28" fill="none" stroke="#1e3a8a" stroke-width="2"/>
+</svg>

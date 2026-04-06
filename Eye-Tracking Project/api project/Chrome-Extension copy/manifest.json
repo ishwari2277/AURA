@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Eye Tracking Controller",
+  "version": "1.0.0",
+  "description": "Control any website with your eyes! Auto-scroll, hover, and click using eye tracking.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["eye-tracking-toolkit.js", "gazecloud-loader.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

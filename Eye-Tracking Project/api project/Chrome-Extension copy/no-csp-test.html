@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eye Tracking Test - No CSP</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      margin: 20px 0;
+    }
+    h1 {
+      color: #667eea;
+      margin: 0 0 20px 0;
+    }
+    h2 {
+      color: #764ba2;
+      margin: 20px 0 10px 0;
+    }
+    .status {
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .success {
+      background: #d1fae5;
+      border: 3px solid #10b981;
+      color: #065f46;
+    }
+    .error {
+      background: #fee2e2;
+      border: 3px solid #ef4444;
+      color: #991b1b;
+    }
+    .info {
+      background: #dbeafe;
+      border: 3px solid #3b82f6;
+      color: #1e40af;
+    }
+    .warning {
+      background: #fef3c7;
+      border: 3px solid #f59e0b;
+      color: #92400e;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .console-box {
+      background: #1f2937;
+      color: #10b981;
+      padding: 20px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      max-height: 400px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      margin: 20px 0;
+    }
+    .instructions {
+      background: #fef3c7;
+      border: 3px solid #f59e0b;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    .instructions h3 {
+      margin-top: 0;
+      color: #d97706;
+    }
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 25px;
+    }
+    .instructions li {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    code {
+      background: #1f2937;
+      color: #10b981;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+    .big-text {
+      font-size: 24px;
+      text-align: center;
+      padding: 20px;
+    }
+    .test-content {
+      min-height: 1500px;
+      padding: 20px;
+    }
+    .clickable {
+      display: inline-block;
+      padding: 15px 30px;
+      margin: 10px;
+      background: #667eea;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .clickable:hover {
+      background: #5568d3;
+      transform: scale(1.05);
+    }
+    .scroll-test {
+      background: #f3f4f6;
+      padding: 30px;
+      border-radius: 8px;
+      margin: 20px 0;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>👁️ Eye Tracking Extension - Test Page</h1>
+    <div class="big-text">🎯 NO CSP RESTRICTIONS 🎯</div>
+    
+    <div class="instructions">
+      <h3>📋 Instructions:</h3>
+      <ol>
+        <li><strong>Press F12</strong> to open Developer Console</li>
+        <li><strong>Look for:</strong> <code>👁️ Eye Tracking Content Script Loaded!</code></li>
+        <li><strong>Click Extension Icon</strong> in toolbar</li>
+        <li><strong>Click "Start Tracking"</strong> button</li>
+        <li><strong>Watch Console</strong> for loading messages</li>
+        <li><strong>Allow Camera</strong> when prompted</li>
+        <li><strong>Click Calibration Dots</strong> (9 dots)</li>
+        <li><strong>Test Features</strong> below!</li>
+      </ol>
+    </div>
+
+    <div id="status" class="status info">
+      ⏳ Waiting for extension to start...
+    </div>
+
+    <div class="card" style="background: #f9fafb;">
+      <h2>📊 Real-Time Status</h2>
+      <p><strong>Content Script:</strong> <span id="statusCS">Checking...</span></p>
+      <p><strong>GazeCloudAPI:</strong> <span id="statusAPI">Not loaded</span></p>
+      <p><strong>Eye Tracking Toolkit:</strong> <span id="statusToolkit">Not loaded</span></p>
+      <p><strong>Visual Elements:</strong> <span id="statusElements">Not present</span></p>
+      <p><strong>Tracking Active:</strong> <span id="statusTracking">No</span></p>
+    </div>
+
+    <button onclick="manualCheck()">🔄 Refresh Status</button>
+    <button onclick="showConsole()">📖 Console Help</button>
+    <button onclick="scrollToTest()">⬇️ Scroll to Tests</button>
+  </div>
+
+  <div class="card test-content">
+    <h2>🧪 Test Features</h2>
+    
+    <div class="scroll-test">
+      <h3>📜 Auto-Scroll Test</h3>
+      <p>Look at the <strong>TOP</strong> of the page to scroll UP ⬆️</p>
+      <p>Look at the <strong>BOTTOM</strong> of the page to scroll DOWN ⬇️</p>
+      <p><strong>Red zone at top</strong> | <strong>Green zone at bottom</strong></p>
+    </div>
+
+    <div class="scroll-test" style="background: #e0e7ff;">
+      <h3>🖱️ Hover Test</h3>
+      <p>Look at these boxes and they should get a blue outline:</p>
+      <div class="clickable">Hover Box 1</div>
+      <div class="clickable">Hover Box 2</div>
+      <div class="clickable">Hover Box 3</div>
+    </div>
+
+    <div class="scroll-test" style="background: #fce7f3;">
+      <h3>🎯 Click Test (Dwell 2 seconds)</h3>
+      <p>Stare at a button for 2 seconds to click it:</p>
+      <div class="clickable" onclick="alert('✅ Click worked! You clicked with your eyes!')">
+        Click Me with Eyes!
+      </div>
+      <div class="clickable" onclick="alert('🎉 Another successful eye click!')">
+        Click Me Too!
+      </div>
+      <div class="clickable" onclick="alert('👁️ Eye clicking is working perfectly!')">
+        And Me!
+      </div>
+    </div>
+
+    <div class="scroll-test">
+      <h3>🔵 Bubble Test</h3>
+      <p>You should see a <strong>blue bubble</strong> following your gaze</p>
+      <p>And a small <strong>cursor dot</strong> at the precise gaze point</p>
+    </div>
+
+    <div style="height: 500px; background: linear-gradient(to bottom, #fff, #e0e7ff); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 20px 0;">
+      <div style="text-align: center;">
+        <h2>👁️ Scroll Space</h2>
+        <p>Scroll past this area using your eyes!</p>
+        <p>Look at top/bottom edges</p>
+      </div>
+    </div>
+
+    <div class="scroll-test" style="background: #d1fae5;">
+      <h3>✅ Success!</h3>
+      <p>If you made it here by eye scrolling, everything is working! 🎉</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📟 Console Output</h2>
+    <div class="console-box" id="consoleOutput">Console messages will appear here...</div>
+  </div>
+
+  <script>
+    console.log('🌐 Test page loaded:', window.location.href);
+    console.log('📍 No CSP restrictions on this page');
+
+    // Status check interval
+    setInterval(updateStatus, 1000);
+    setTimeout(updateStatus, 500);
+
+    function updateStatus() {
+      const container = document.getElementById('eye-tracking-toolkit');
+      const hasAPI = typeof GazeCloudAPI !== 'undefined';
+      const hasToolkit = typeof window.EyeTrackingToolkit !== 'undefined';
+      const bubble = document.getElementById('et-gaze');
+      const cursor = document.getElementById('et-virtual-cursor');
+      
+      // Update status indicators
+      document.getElementById('statusCS').textContent = container ? '✅ Loaded' : '❌ Not loaded';
+      document.getElementById('statusCS').style.color = container ? '#10b981' : '#ef4444';
+      
+      document.getElementById('statusAPI').textContent = hasAPI ? '✅ Loaded' : '❌ Not loaded';
+      document.getElementById('statusAPI').style.color = hasAPI ? '#10b981' : '#ef4444';
+      
+      document.getElementById('statusToolkit').textContent = hasToolkit ? '✅ Loaded' : '❌ Not loaded';
+      document.getElementById('statusToolkit').style.color = hasToolkit ? '#10b981' : '#ef4444';
+      
+      document.getElementById('statusElements').textContent = (bubble && cursor) ? '✅ Present' : '❌ Not present';
+      document.getElementById('statusElements').style.color = (bubble && cursor) ? '#10b981' : '#ef4444';
+      
+      // Check if tracking is active
+      const bubbleVisible = bubble && bubble.style.display !== 'none';
+      document.getElementById('statusTracking').textContent = bubbleVisible ? '✅ YES!' : '❌ No';
+      document.getElementById('statusTracking').style.color = bubbleVisible ? '#10b981' : '#ef4444';
+      
+      // Update main status
+      const statusDiv = document.getElementById('status');
+      if (container && hasAPI && hasToolkit && bubble && cursor) {
+        if (bubbleVisible) {
+          statusDiv.className = 'status success';
+          statusDiv.innerHTML = '✅ TRACKING ACTIVE! Blue bubble following your eyes! 👁️';
+        } else {
+          statusDiv.className = 'status success';
+          statusDiv.innerHTML = '✅ Everything loaded! Calibration may be in progress...';
+        }
+      } else if (container) {
+        statusDiv.className = 'status info';
+        statusDiv.innerHTML = '⏳ Loading eye tracking components...';
+      } else {
+        statusDiv.className = 'status warning';
+        statusDiv.innerHTML = '⚠️ Click extension icon → "Start Tracking"';
+      }
+    }
+
+    function manualCheck() {
+      updateStatus();
+      const report = `
+Manual Status Check:
+━━━━━━━━━━━━━━━━━━━━━━
+Container: ${!!document.getElementById('eye-tracking-toolkit')}
+GazeCloudAPI: ${typeof GazeCloudAPI !== 'undefined'}
+EyeTrackingToolkit: ${typeof window.EyeTrackingToolkit !== 'undefined'}
+Bubble: ${!!document.getElementById('et-gaze')}
+Cursor: ${!!document.getElementById('et-virtual-cursor')}
+━━━━━━━━━━━━━━━━━━━━━━
+`;
+      console.log(report);
+      alert('Status checked! See console for details (F12)');
+    }
+
+    function showConsole() {
+      alert(`📖 Console Instructions:
+
+1. Press F12 to open DevTools
+2. Go to Console tab
+3. Look for these messages:
+
+✅ "👁️ Eye Tracking Content Script Loaded!"
+✅ "✅ GazeCloudAPI loaded successfully"
+✅ "✅ Eye Tracking Toolkit loaded successfully"
+✅ "👁️ Eye Tracking Started"
+
+If you see all these, tracking is working!
+
+Red errors mean something failed.
+Share errors if you see them.`);
+    }
+
+    function scrollToTest() {
+      window.scrollTo({top: 800, behavior: 'smooth'});
+    }
+
+    // Capture console logs
+    const originalLog = console.log;
+    const originalError = console.error;
+    const consoleDiv = document.getElementById('consoleOutput');
+    
+    function addToConsole(msg, isError = false) {
+      const color = isError ? '#ef4444' : '#10b981';
+      consoleDiv.innerHTML += `<span style="color: ${color}">${msg}</span>\n`;
+      consoleDiv.scrollTop = consoleDiv.scrollHeight;
+    }
+    
+    console.log = function(...args) {
+      originalLog.apply(console, args);
+      addToConsole(args.join(' '));
+    };
+    
+    console.error = function(...args) {
+      originalError.apply(console, args);
+      addToConsole('ERROR: ' + args.join(' '), true);
+    };
+
+    // Initial message
+    addToConsole('🌐 Page loaded - waiting for extension...');
+    addToConsole('📋 Click extension icon → "Start Tracking"');
+  </script>
+</body>
+</html>

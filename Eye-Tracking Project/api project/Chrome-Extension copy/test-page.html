@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Extension Diagnostics</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    .container {
+      background: white;
+      color: #333;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #667eea;
+      margin-top: 0;
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f3f4f6;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+    }
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      background: white;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    .success {
+      color: #10b981;
+      font-weight: bold;
+    }
+    .error {
+      color: #ef4444;
+      font-weight: bold;
+    }
+    .info {
+      color: #3b82f6;
+    }
+    .instructions {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 20px 0;
+      color: #92400e;
+    }
+    .instructions h3 {
+      margin: 0 0 10px 0;
+      color: #d97706;
+    }
+    code {
+      background: #1f2937;
+      color: #10b981;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Eye Tracking Extension - Diagnostics</h1>
+    
+    <div class="instructions">
+      <h3>📋 How to Use This Page:</h3>
+      <ol>
+        <li>Open this page in Chrome</li>
+        <li>Click the extension icon in toolbar</li>
+        <li>Click "Start Tracking"</li>
+        <li>Run tests below to see what's working</li>
+      </ol>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 1: Check if Content Script is Loaded</h3>
+      <p>This will check if the content script was injected into this page.</p>
+      <button onclick="test1()">Run Test 1</button>
+      <div id="result1" class="result"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 2: Check if GazeCloudAPI is Loaded</h3>
+      <p>This will check if the GazeCloudAPI external script loaded successfully.</p>
+      <button onclick="test2()">Run Test 2</button>
+      <div id="result2" class="result"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 3: Check if Eye Tracking Toolkit is Loaded</h3>
+      <p>This will check if the eye tracking toolkit is available.</p>
+      <button onclick="test3()">Run Test 3</button>
+      <div id="result3" class="result"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 4: Check Visual Elements</h3>
+      <p>This will check if the bubble, cursor, and zones are in the DOM.</p>
+      <button onclick="test4()">Run Test 4</button>
+      <div id="result4" class="result"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 5: Manual Start (Bypass Extension Popup)</h3>
+      <p>This will manually inject and start eye tracking, bypassing the extension popup.</p>
+      <button onclick="test5()">Run Test 5 - Manual Start</button>
+      <div id="result5" class="result"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 6: Console Logs</h3>
+      <p>Check console logs (Press F12 → Console tab)</p>
+      <button onclick="test6()">Show Console Instructions</button>
+      <div id="result6" class="result"></div>
+    </div>
+
+    <div class="test-section">
+      <h3>Test 7: Full Diagnostic Report</h3>
+      <p>Run all checks and generate a complete report.</p>
+      <button onclick="runAllTests()">Run All Tests</button>
+      <div id="resultAll" class="result"></div>
+    </div>
+
+  </div>
+
+  <script>
+    function test1() {
+      const result = document.getElementById('result1');
+      const container = document.getElementById('eye-tracking-toolkit');
+      
+      if (container) {
+        result.innerHTML = '<span class="success">✅ SUCCESS</span>\nContent script is loaded!\nToolkit container found in DOM.';
+      } else {
+        result.innerHTML = '<span class="error">❌ FAILED</span>\nContent script is NOT loaded.\n\n<span class="info">Action needed:</span>\n1. Make sure extension is installed\n2. Reload the extension in chrome://extensions/\n3. Refresh this page\n4. Click "Start Tracking" in extension popup';
+      }
+    }
+
+    function test2() {
+      const result = document.getElementById('result2');
+      
+      if (typeof GazeCloudAPI !== 'undefined') {
+        result.innerHTML = '<span class="success">✅ SUCCESS</span>\nGazeCloudAPI is loaded!\n\nAPI Version: ' + (GazeCloudAPI.version || 'Unknown') + '\nType: ' + typeof GazeCloudAPI;
+      } else {
+        result.innerHTML = '<span class="error">❌ FAILED</span>\nGazeCloudAPI is NOT loaded.\n\n<span class="info">Possible reasons:</span>\n1. Extension hasn\'t been started yet\n2. Network issue blocking external script\n3. Script injection failed';
+      }
+    }
+
+    function test3() {
+      const result = document.getElementById('result3');
+      
+      if (typeof window.EyeTrackingToolkit !== 'undefined') {
+        const toolkit = window.EyeTrackingToolkit;
+        result.innerHTML = '<span class="success">✅ SUCCESS</span>\nEye Tracking Toolkit is loaded!\n\nAvailable methods:\n- start(): ' + (typeof toolkit.start) + '\n- stop(): ' + (typeof toolkit.stop) + '\n- config: ' + (typeof toolkit.config) + '\n\nConfig settings:\n' + JSON.stringify(toolkit.config, null, 2);
+      } else {
+        result.innerHTML = '<span class="error">❌ FAILED</span>\nEye Tracking Toolkit is NOT loaded.\n\n<span class="info">Possible reasons:</span>\n1. Extension hasn\'t been started yet\n2. Toolkit file not in web_accessible_resources\n3. Script injection failed';
+      }
+    }
+
+    function test4() {
+      const result = document.getElementById('result4');
+      const elements = {
+        container: document.getElementById('eye-tracking-toolkit'),
+        bubble: document.getElementById('et-gaze'),
+        cursor: document.getElementById('et-virtual-cursor'),
+        topZone: document.querySelector('.et-scroll-zone-top'),
+        bottomZone: document.querySelector('.et-scroll-zone-bottom'),
+        styles: document.getElementById('eye-tracking-toolkit-styles')
+      };
+      
+      let report = '';
+      let allPresent = true;
+      
+      for (const [name, element] of Object.entries(elements)) {
+        if (element) {
+          report += '<span class="success">✅ ' + name + '</span>: Found\n';
+        } else {
+          report += '<span class="error">❌ ' + name + '</span>: NOT FOUND\n';
+          allPresent = false;
+        }
+      }
+      
+      if (allPresent) {
+        report = '<span class="success">✅ ALL ELEMENTS PRESENT</span>\n\n' + report;
+      } else {
+        report = '<span class="error">❌ SOME ELEMENTS MISSING</span>\n\n' + report;
+      }
+      
+      result.innerHTML = report;
+    }
+
+    async function test5() {
+      const result = document.getElementById('result5');
+      result.innerHTML = '<span class="info">⏳ Starting manual injection...</span>';
+      
+      try {
+        // Step 1: Inject GazeCloudAPI
+        result.innerHTML += '\n\nStep 1: Loading GazeCloudAPI...';
+        const gazeScript = document.createElement('script');
+        gazeScript.src = 'https://api.gazerecorder.com/GazeCloudAPI.js';
+        
+        await new Promise((resolve, reject) => {
+          gazeScript.onload = resolve;
+          gazeScript.onerror = reject;
+          document.head.appendChild(gazeScript);
+        });
+        
+        result.innerHTML += '\n<span class="success">✅ GazeCloudAPI loaded</span>';
+        
+        // Step 2: Inject Toolkit
+        result.innerHTML += '\n\nStep 2: Loading Eye Tracking Toolkit...';
+        
+        // For this test, we'll create a simple inline version
+        const toolkitCode = `
+          console.log('Manual toolkit injection starting...');
+          // This is a minimal test - the full toolkit should be loaded from the extension
+          alert('Manual injection test - check console for details');
+        `;
+        
+        const toolkitScript = document.createElement('script');
+        toolkitScript.textContent = toolkitCode;
+        document.head.appendChild(toolkitScript);
+        
+        result.innerHTML += '\n<span class="success">✅ Toolkit code executed</span>';
+        result.innerHTML += '\n\n<span class="info">Note: This is a test injection.</span>';
+        result.innerHTML += '\nFor full functionality, use the extension popup.';
+        
+      } catch (error) {
+        result.innerHTML += '\n\n<span class="error">❌ ERROR: ' + error.message + '</span>';
+      }
+    }
+
+    function test6() {
+      const result = document.getElementById('result6');
+      result.innerHTML = `<span class="info">📋 Console Check Instructions:</span>
+
+1. Press F12 to open DevTools
+2. Go to Console tab
+3. Look for these messages:
+
+<span class="success">Expected messages when working:</span>
+✅ "Content script: Starting eye tracking..."
+✅ "Content script: Injecting toolkit into page"
+✅ "✅ GazeCloudAPI loaded successfully"
+✅ "✅ Eye Tracking Toolkit loaded successfully"
+✅ "👁️ Eye Tracking Started"
+
+<span class="error">Error messages to watch for:</span>
+❌ "❌ Failed to load GazeCloudAPI"
+❌ "❌ Failed to load eye tracking toolkit"
+❌ Any red errors
+
+<span class="info">Useful commands to try in console:</span>
+- typeof GazeCloudAPI
+- typeof window.EyeTrackingToolkit
+- document.getElementById('eye-tracking-toolkit')`;
+    }
+
+    async function runAllTests() {
+      const result = document.getElementById('resultAll');
+      result.innerHTML = '<span class="info">⏳ Running all tests...</span>\n\n';
+      
+      // Test 1
+      const container = document.getElementById('eye-tracking-toolkit');
+      result.innerHTML += '1️⃣ Content Script: ' + (container ? '<span class="success">✅ PASS</span>' : '<span class="error">❌ FAIL</span>') + '\n';
+      
+      // Test 2
+      const hasAPI = typeof GazeCloudAPI !== 'undefined';
+      result.innerHTML += '2️⃣ GazeCloudAPI: ' + (hasAPI ? '<span class="success">✅ PASS</span>' : '<span class="error">❌ FAIL</span>') + '\n';
+      
+      // Test 3
+      const hasToolkit = typeof window.EyeTrackingToolkit !== 'undefined';
+      result.innerHTML += '3️⃣ Eye Tracking Toolkit: ' + (hasToolkit ? '<span class="success">✅ PASS</span>' : '<span class="error">❌ FAIL</span>') + '\n';
+      
+      // Test 4
+      const bubble = document.getElementById('et-gaze');
+      const cursor = document.getElementById('et-virtual-cursor');
+      const hasElements = bubble && cursor;
+      result.innerHTML += '4️⃣ Visual Elements: ' + (hasElements ? '<span class="success">✅ PASS</span>' : '<span class="error">❌ FAIL</span>') + '\n';
+      
+      // Summary
+      const total = 4;
+      const passed = [container, hasAPI, hasToolkit, hasElements].filter(Boolean).length;
+      
+      result.innerHTML += '\n━━━━━━━━━━━━━━━━━━━━━━━━\n';
+      result.innerHTML += 'SUMMARY: ' + passed + '/' + total + ' tests passed\n';
+      result.innerHTML += '━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
+      
+      if (passed === total) {
+        result.innerHTML += '<span class="success">✅ EVERYTHING IS WORKING!</span>\n\nYou can now use eye tracking on this page.';
+      } else if (passed === 0) {
+        result.innerHTML += '<span class="error">❌ EXTENSION NOT STARTED</span>\n\n<span class="info">Action needed:</span>\n1. Click the extension icon in toolbar\n2. Click "Start Tracking" button\n3. Allow camera access\n4. Complete calibration\n5. Re-run this test';
+      } else {
+        result.innerHTML += '<span class="error">⚠️ PARTIAL FUNCTIONALITY</span>\n\n<span class="info">Some components loaded but not all.</span>\nCheck individual tests above for details.';
+      }
+    }
+
+    // Show initial instructions
+    window.addEventListener('load', function() {
+      console.log('🔍 Diagnostics page loaded');
+      console.log('Run tests using the buttons on the page');
+      console.log('Or run: runAllTests() in this console');
+    });
+  </script>
+</body>
+</html>

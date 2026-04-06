@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calibration Test - Eye Tracking Toolkit</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    
+    /* Typical website navbar */
+    .navbar {
+      background: #333;
+      color: white;
+      padding: 15px 20px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .navbar h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    
+    .content {
+      margin-top: 80px;
+      padding: 40px;
+    }
+    
+    .content h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    
+    .content p {
+      line-height: 1.8;
+      color: #666;
+      margin-bottom: 15px;
+    }
+    
+    .test-box {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 12px;
+      margin: 30px 0;
+      text-align: center;
+      cursor: pointer;
+    }
+    
+    .test-box:hover {
+      transform: scale(1.02);
+      transition: transform 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Website Navbar (Should hide during calibration) -->
+  <nav class="navbar">
+    <h1>🌐 My Website - Navigation Bar</h1>
+    <p style="margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.8;">
+      This navbar should disappear during calibration but reappear after!
+    </p>
+  </nav>
+
+  <!-- Website Content -->
+  <div class="content">
+    <h2>✅ Calibration Test Page</h2>
+    <p>
+      This page tests that the eye tracking toolkit properly hides the navbar during calibration
+      while keeping the calibration dots visible.
+    </p>
+    
+    <div style="background: #f0f9ff; padding: 20px; border-left: 4px solid #3b82f6; margin: 20px 0;">
+      <h3 style="margin-top: 0; color: #1e40af;">📋 Test Instructions:</h3>
+      <ol style="color: #374151;">
+        <li><strong>Look at the control panel</strong> on the right side</li>
+        <li><strong>Click "Start Tracking"</strong> button</li>
+        <li><strong>Notice:</strong> The navbar at the top should disappear</li>
+        <li><strong>Follow the calibration dots</strong> with your eyes</li>
+        <li><strong>After calibration:</strong> Navbar should reappear!</li>
+      </ol>
+    </div>
+    
+    <h3>Expected Behavior:</h3>
+    <ul style="line-height: 2;">
+      <li>✅ <strong>Before calibration:</strong> Navbar is visible</li>
+      <li>✅ <strong>During calibration:</strong> Navbar is hidden</li>
+      <li>✅ <strong>Calibration dots:</strong> Still visible and clickable</li>
+      <li>✅ <strong>After calibration:</strong> Navbar comes back</li>
+    </ul>
+    
+    <div class="test-box" onclick="alert('You clicked me!')">
+      <h3>Test Click Box</h3>
+      <p>After calibration, look at this box for 2 seconds to click it!</p>
+    </div>
+    
+    <h3>What Should Happen:</h3>
+    <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin: 20px 0;">
+      <p><strong>1. Click "Start Tracking":</strong></p>
+      <ul>
+        <li>✅ Navbar disappears (opacity: 0)</li>
+        <li>✅ Control panel disappears</li>
+        <li>✅ Calibration interface appears</li>
+        <li>✅ You can see and click calibration dots</li>
+      </ul>
+      
+      <p><strong>2. During Calibration:</strong></p>
+      <ul>
+        <li>✅ Follow 9 dots with your eyes</li>
+        <li>✅ Click each dot when it appears</li>
+        <li>✅ Navbar stays hidden</li>
+      </ul>
+      
+      <p><strong>3. After Calibration:</strong></p>
+      <ul>
+        <li>✅ Navbar reappears</li>
+        <li>✅ Control panel reappears</li>
+        <li>✅ Eye tracking bubble appears</li>
+        <li>✅ You can now use eyes to interact!</li>
+      </ul>
+    </div>
+    
+    <div style="background: #fef3c7; padding: 20px; border-radius: 8px; margin: 30px 0;">
+      <h4 style="margin-top: 0; color: #92400e;">⚠️ Important:</h4>
+      <p style="color: #78350f; margin: 0;">
+        The navbar should be <strong>hidden but not removed</strong> during calibration.
+        This ensures calibration dots are clearly visible without website elements blocking them.
+      </p>
+    </div>
+    
+    <h3>Try It Multiple Times:</h3>
+    <p>Click "Start Tracking" → Complete calibration → Click "Stop Tracking" → Repeat!</p>
+    
+    <div class="test-box" onclick="alert('Another test box clicked!')">
+      <h3>Another Test Box</h3>
+      <p>Test eye clicking on this box too!</p>
+    </div>
+    
+    <!-- More content to test scrolling -->
+    <div style="margin-top: 50px;">
+      <h3>Scroll Test Area</h3>
+      <p>After calibration, look at the top or bottom of the screen to auto-scroll.</p>
+      <div style="height: 1000px; background: linear-gradient(to bottom, #f0f9ff, #e0f2fe, #bae6fd);">
+        <p style="padding: 20px; color: #0c4a6e;">
+          This is a tall section for testing auto-scroll. 
+          Look at the top or bottom of your screen after calibration to scroll up or down!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Eye Tracking Toolkit - Just 2 lines! -->
+  <script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+  <script src="eye-tracking-toolkit.js"></script>
+
+</body>
+</html>

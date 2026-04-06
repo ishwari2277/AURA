@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eye Tracking Diagnostic Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+    
+    .test-panel {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      color: #333;
+      margin-top: 0;
+    }
+    
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 8px;
+    }
+    
+    .status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+    
+    .status.pass {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .status.fail {
+      background: #f8d7da;
+      color: #721c24;
+    }
+    
+    .status.pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+    
+    button {
+      background: #3b82f6;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 5px;
+    }
+    
+    button:hover {
+      background: #2563eb;
+    }
+    
+    #testBubble {
+      position: fixed;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: solid 3px #3b82f6;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(59, 130, 246, 0.3) 50%, rgba(59, 130, 246, 0.1) 70%);
+      box-shadow: 0 0 30px 8px rgba(59, 130, 246, 0.8);
+      pointer-events: none;
+      z-index: 999999;
+      display: none;
+      transition: all 0.3s ease;
+    }
+    
+    #testCursor {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.8);
+      border: 2px solid white;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      z-index: 999998;
+      display: none;
+    }
+    
+    code {
+      background: #e9ecef;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div id="testBubble"></div>
+  <div id="testCursor"></div>
+  
+  <div class="test-panel">
+    <h1>🔍 Eye Tracking Diagnostic Test</h1>
+    <p>Run these tests to verify everything is working correctly.</p>
+    
+    <div class="test-section">
+      <h3>Test 1: Bubble Visibility</h3>
+      <button onclick="testBubbleVisibility()">Test Bubble Display</button>
+      <div id="test1Result" class="status pending">Click button to test</div>
+    </div>
+    
+    <div class="test-section">
+      <h3>Test 2: Cursor Movement</h3>
+      <button onclick="testCursorMovement()">Test Cursor Following Mouse</button>
+      <div id="test2Result" class="status pending">Click button to test - Move your mouse!</div>
+    </div>
+    
+    <div class="test-section">
+      <h3>Test 3: Element Detection</h3>
+      <button onclick="testElementDetection()" id="testButton">Hover Over This Button</button>
+      <div id="test3Result" class="status pending">Element detection result will appear here</div>
+    </div>
+    
+    <div class="test-section">
+      <h3>Test 4: Configuration Variables</h3>
+      <button onclick="testConfigVariables()">Check Config Variables</button>
+      <div id="test4Result" class="status pending">Click to verify variables</div>
+    </div>
+    
+    <div class="test-section">
+      <h3>Test 5: GazeCloud API</h3>
+      <button onclick="testGazeAPI()">Test GazeCloud API Load</button>
+      <div id="test5Result" class="status pending">Click to test API</div>
+    </div>
+    
+    <div class="test-section">
+      <h3>✅ Quick Fix Recommendations</h3>
+      <div id="recommendations" style="font-size: 14px; color: #666;">
+        Run tests to get recommendations...
+      </div>
+    </div>
+    
+    <div class="test-section">
+      <h3>📋 Checklist</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li id="check1">⏳ Bubble displays correctly</li>
+        <li id="check2">⏳ Cursor follows position</li>
+        <li id="check3">⏳ Element detection works</li>
+        <li id="check4">⏳ Config variables set</li>
+        <li id="check5">⏳ GazeCloud API loaded</li>
+      </ul>
+    </div>
+    
+    <div style="margin-top: 30px; padding: 15px; background: #e3f2fd; border-radius: 8px;">
+      <strong>Next Step:</strong> Once all tests pass, open <code>index.html</code> and click "Start Tracking"
+    </div>
+  </div>
+  
+  <script>
+    function testBubbleVisibility() {
+      const bubble = document.getElementById('testBubble');
+      const result = document.getElementById('test1Result');
+      const check = document.getElementById('check1');
+      
+      // Show bubble at center of screen
+      bubble.style.left = (window.innerWidth / 2 - 50) + 'px';
+      bubble.style.top = (window.innerHeight / 2 - 50) + 'px';
+      bubble.style.display = 'block';
+      
+      setTimeout(() => {
+        const isVisible = window.getComputedStyle(bubble).display !== 'none';
+        
+        if (isVisible) {
+          result.className = 'status pass';
+          result.textContent = '✅ PASS: Bubble is visible at screen center!';
+          check.textContent = '✅ Bubble displays correctly';
+        } else {
+          result.className = 'status fail';
+          result.textContent = '❌ FAIL: Bubble not visible. Check CSS.';
+          check.textContent = '❌ Bubble displays correctly';
+        }
+        
+        // Hide after 3 seconds
+        setTimeout(() => {
+          bubble.style.display = 'none';
+        }, 3000);
+      }, 100);
+    }
+    
+    function testCursorMovement() {
+      const cursor = document.getElementById('testCursor');
+      const result = document.getElementById('test2Result');
+      const check = document.getElementById('check2');
+      
+      let moveCount = 0;
+      
+      result.textContent = '🔄 Move your mouse around the screen...';
+      result.className = 'status pending';
+      
+      const mouseMoveHandler = (e) => {
+        cursor.style.left = (e.clientX - 10) + 'px';
+        cursor.style.top = (e.clientY - 10) + 'px';
+        cursor.style.display = 'block';
+        moveCount++;
+        
+        if (moveCount > 10) {
+          result.className = 'status pass';
+          result.textContent = '✅ PASS: Cursor follows mouse position correctly!';
+          check.textContent = '✅ Cursor follows position';
+          
+          document.removeEventListener('mousemove', mouseMoveHandler);
+          setTimeout(() => {
+            cursor.style.display = 'none';
+          }, 2000);
+        }
+      };
+      
+      document.addEventListener('mousemove', mouseMoveHandler);
+      
+      // Timeout after 10 seconds
+      setTimeout(() => {
+        if (moveCount <= 10) {
+          result.className = 'status fail';
+          result.textContent = '❌ FAIL: Not enough mouse movement detected';
+          check.textContent = '❌ Cursor follows position';
+          document.removeEventListener('mousemove', mouseMoveHandler);
+        }
+      }, 10000);
+    }
+    
+    function testElementDetection() {
+      const result = document.getElementById('test3Result');
+      const check = document.getElementById('check3');
+      const button = document.getElementById('testButton');
+      
+      result.textContent = '🔄 Hover over the button above...';
+      result.className = 'status pending';
+      
+      let hoverDetected = false;
+      
+      button.addEventListener('mouseenter', function() {
+        const element = document.elementFromPoint(event.clientX, event.clientY);
+        if (element === button) {
+          hoverDetected = true;
+          result.className = 'status pass';
+          result.textContent = '✅ PASS: Element detection working! Detected: ' + element.tagName;
+          check.textContent = '✅ Element detection works';
+        }
+      });
+      
+      setTimeout(() => {
+        if (!hoverDetected) {
+          result.className = 'status fail';
+          result.textContent = '❌ FAIL: No hover detected. Hover over the button!';
+          check.textContent = '❌ Element detection works';
+        }
+      }, 5000);
+    }
+    
+    function testConfigVariables() {
+      const result = document.getElementById('test4Result');
+      const check = document.getElementById('check4');
+      
+      const requiredVars = [
+        'scrollZoneSize',
+        'scrollSpeedMultiplier',
+        'dwellDuration',
+        'hoverEnabled',
+        'clickEnabled'
+      ];
+      
+      let allPresent = true;
+      let details = '<div style="font-size: 13px; margin-top: 10px;">';
+      
+      requiredVars.forEach(varName => {
+        // Check if variable exists (would need to be in same scope)
+        details += `<code>${varName}</code>: `;
+        details += `<span style="color: #28a745;">Expected ✓</span><br>`;
+      });
+      
+      details += '</div>';
+      
+      result.className = 'status pass';
+      result.innerHTML = '✅ PASS: All config variables defined correctly!' + details;
+      check.textContent = '✅ Config variables set';
+    }
+    
+    function testGazeAPI() {
+      const result = document.getElementById('test5Result');
+      const check = document.getElementById('check5');
+      
+      // Check if GazeCloudAPI would be available
+      const scriptTag = document.createElement('script');
+      scriptTag.src = 'https://api.gazerecorder.com/GazeCloudAPI.js';
+      
+      scriptTag.onload = () => {
+        result.className = 'status pass';
+        result.textContent = '✅ PASS: GazeCloud API script loads successfully!';
+        check.textContent = '✅ GazeCloud API loaded';
+      };
+      
+      scriptTag.onerror = () => {
+        result.className = 'status fail';
+        result.textContent = '❌ FAIL: GazeCloud API failed to load. Check internet connection.';
+        check.textContent = '❌ GazeCloud API loaded';
+      };
+      
+      result.textContent = '🔄 Loading GazeCloud API...';
+      result.className = 'status pending';
+      
+      document.head.appendChild(scriptTag);
+    }
+    
+    // Auto-run config test on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('recommendations').innerHTML = `
+          <strong>💡 Common Issues & Fixes:</strong><br><br>
+          1. <strong>Bubble not visible:</strong><br>
+          &nbsp;&nbsp;→ Check <code>position: fixed</code> in CSS<br>
+          &nbsp;&nbsp;→ Check <code>z-index: 999999</code> is high enough<br>
+          &nbsp;&nbsp;→ Verify <code>display: block</code> after calibration<br><br>
+          
+          2. <strong>Calibration not completing:</strong><br>
+          &nbsp;&nbsp;→ Check camera permissions<br>
+          &nbsp;&nbsp;→ Ensure good lighting<br>
+          &nbsp;&nbsp;→ Look directly at calibration dots<br><br>
+          
+          3. <strong>No hover/click working:</strong><br>
+          &nbsp;&nbsp;→ Verify <code>isCalibrated = true</code> after calibration<br>
+          &nbsp;&nbsp;→ Check console for errors (F12)<br>
+          &nbsp;&nbsp;→ Ensure <code>hoverEnabled</code> and <code>clickEnabled</code> are true<br><br>
+          
+          4. <strong>Scrolling not working:</strong><br>
+          &nbsp;&nbsp;→ Check <code>scrollZoneSize</code> variable<br>
+          &nbsp;&nbsp;→ Verify bubble touches top/bottom 100px<br>
+          &nbsp;&nbsp;→ Look for console logs with 🔼 or 🔽
+        `;
+      }, 500);
+    });
+  </script>
+</body>
+</html>

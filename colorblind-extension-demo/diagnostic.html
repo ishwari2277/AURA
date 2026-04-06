@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Diagnostic Test</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <h2>Color Blindness Diagnostic</h2>
+  <form id="testForm">
+
+    <!-- Ishihara Plates -->
+    <div>
+      <p>Plate 1</p>
+      <img src="./plates/Ishihara_1.jpg" width="200" alt="Ishihara 1">
+      <input type="text" name="plate1" placeholder="Enter number">
+    </div>
+    <div>
+      <p>Plate 2</p>
+      <img src="./plates/Ishihara_2.jpg" width="200" alt="Ishihara 2">
+      <input type="text" name="plate2" placeholder="Enter number">
+    </div>
+    <div>
+      <p>Plate 3</p>
+      <img src="./plates/Ishihara_3.jpg" width="200" alt="Ishihara 3">
+      <input type="text" name="plate3" placeholder="Enter number">
+    </div>
+    <div>
+      <p>Plate 4</p>
+      <img src="./plates/Ishihara_4.jpg" width="200" alt="Ishihara 4">
+      <input type="text" name="plate4" placeholder="Enter number">
+    </div>
+    <div>
+      <p>Plate 5</p>
+      <img src="./plates/Ishihara_5.jpg" width="200" alt="Ishihara 5">
+      <input type="text" name="plate5" placeholder="Enter number">
+    </div>
+    <div>
+      <p>Plate 6</p>
+      <img src="./plates/Ishihara_6.jpg" width="200" alt="Ishihara 6">
+      <input type="text" name="plate6" placeholder="Enter number">
+    </div>
+
+    <!-- HRR Plates -->
+    <div>
+      <p>Plate 7</p>
+      <img src="./plates/hrr_1.jpg" width="200" alt="HRR 1">
+      <select name="plate7">
+        <option value="triangle top-right, circle bottom-left">Triangle top-right, Circle bottom-left</option>
+        <option value="nothing">Nothing</option>
+      </select>
+    </div>
+    <div>
+      <p>Plate 8</p>
+      <img src="./plates/hrr_2.jpg" width="200" alt="HRR 2">
+      <select name="plate8">
+        <option value="circle top-right, x bottom-left">Circle top-right, X bottom-left</option>
+        <option value="nothing">Nothing</option>
+      </select>
+    </div>
+    <div>
+      <p>Plate 9</p>
+      <img src="./plates/hrr_3.jpg" width="200" alt="HRR 3">
+      <select name="plate9">
+        <option value="triangle top, circle bottom">Triangle top, Circle bottom</option>
+        <option value="nothing">Nothing</option>
+      </select>
+    </div>
+    <div>
+      <p>Plate 10</p>
+      <img src="./plates/hrr_4.jpg" width="200" alt="HRR 4">
+      <select name="plate10">
+        <option value="x top-right, circle bottom-left">X top-right, Circle bottom-left</option>
+        <option value="nothing">Nothing</option>
+      </select>
+    </div>
+
+    <button type="submit">Submit Test</button>
+  </form>
+
+  <p id="result"></p>
+  <script src="./diagnostic.js"></script>
+</body>
+</html>

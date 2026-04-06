@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eye Tracking Toolkit - Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    
+    .hero p {
+      font-size: 1.5rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+    
+    .hero .badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 20px;
+      display: inline-block;
+      margin: 10px;
+    }
+    
+    .section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: #667eea;
+    }
+    
+    .card p {
+      color: #666;
+    }
+    
+    .button {
+      background: #667eea;
+      color: white;
+      padding: 15px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      display: inline-block;
+      margin: 10px;
+      transition: background 0.3s, transform 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    
+    .button:hover {
+      background: #5568d3;
+      transform: scale(1.05);
+    }
+    
+    .button.secondary {
+      background: #48bb78;
+    }
+    
+    .button.secondary:hover {
+      background: #38a169;
+    }
+    
+    .bg-gray {
+      background: #f7fafc;
+    }
+    
+    .demo-box {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 60px;
+      border-radius: 20px;
+      text-align: center;
+      margin: 30px 0;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    
+    .demo-box:hover {
+      transform: scale(1.02);
+    }
+    
+    .demo-box h3 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+    
+    .code-block {
+      background: #2d3748;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 20px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9rem;
+    }
+    
+    .code-block code {
+      color: #68d391;
+    }
+    
+    footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 80px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <h1>👁️ Eye Tracking Toolkit</h1>
+      <p>Add eye tracking to ANY website with just 2 lines of code!</p>
+      <div>
+        <span class="badge">✅ Auto-Scroll</span>
+        <span class="badge">✅ Hover Effects</span>
+        <span class="badge">✅ Dwell-to-Click</span>
+        <span class="badge">✅ Fully Configurable</span>
+      </div>
+      <div style="margin-top: 40px;">
+        <a href="#demo" class="button">Try It Now</a>
+        <a href="#integration" class="button secondary">How to Install</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section">
+    <h2>Powerful Features</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>🔄 Auto-Scroll</h3>
+        <p>Look at the top or bottom of the screen to automatically scroll the page. Perfect for hands-free browsing!</p>
+      </div>
+      <div class="card">
+        <h3>👆 Hover & Click</h3>
+        <p>Elements highlight when you look at them. Dwell for 2 seconds to click. Fully customizable timing!</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Performance</h3>
+        <p>Optimized and throttled checks ensure smooth 60 FPS performance without slowing down your site.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Visual Feedback</h3>
+        <p>Blue bubble shows where you're looking. Virtual cursor for precise interaction. Beautiful animations!</p>
+      </div>
+      <div class="card">
+        <h3>⚙️ Configurable</h3>
+        <p>Adjust scroll speed, dwell time, zone sizes in real-time. Control panel included or use JavaScript API.</p>
+      </div>
+      <div class="card">
+        <h3>🚀 Easy Setup</h3>
+        <p>Just 2 lines of code! Works on any website. No dependencies except GazeCloudAPI. Plug and play!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section class="section bg-gray" id="demo">
+    <h2>Try It Right Now!</h2>
+    <p style="text-align: center; font-size: 1.2rem; margin-bottom: 40px;">
+      Look at the control panel on the right → Click "Start Tracking" → Follow the calibration dots with your eyes
+    </p>
+    
+    <div class="demo-box" onclick="alert('You clicked me with your eyes! 👁️')">
+      <h3>Click Me with Your Eyes!</h3>
+      <p>Look at this box for 2 seconds to trigger a click</p>
+    </div>
+    
+    <div class="demo-box" onclick="alert('Another eye click! You\'re getting good at this! 🎯')">
+      <h3>Try This One Too!</h3>
+      <p>Dwell on this box to see it in action</p>
+    </div>
+    
+    <div class="demo-box" onclick="alert('Perfect! Now scroll down to see more features! 📜')">
+      <h3>One More Time!</h3>
+      <p>Practice makes perfect - look here for 2 seconds</p>
+    </div>
+  </section>
+
+  <!-- Integration Section -->
+  <section class="section" id="integration">
+    <h2>Super Easy Integration</h2>
+    <p style="text-align: center; font-size: 1.2rem; margin-bottom: 40px;">
+      Add these 2 lines before the closing <code>&lt;/body&gt;</code> tag:
+    </p>
+    
+    <div class="code-block">
+<code>&lt;!-- Add these 2 lines to ANY website --&gt;
+&lt;script src="https://api.gazerecorder.com/GazeCloudAPI.js"&gt;&lt;/script&gt;
+&lt;script src="eye-tracking-toolkit.js"&gt;&lt;/script&gt;</code>
+    </div>
+    
+    <p style="text-align: center; font-size: 1.5rem; margin: 40px 0;">
+      That's it! 🎉 Your website now has eye tracking!
+    </p>
+  </section>
+
+  <!-- Use Cases Section -->
+  <section class="section bg-gray">
+    <h2>Perfect For...</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>♿ Accessibility</h3>
+        <p>Help users with limited mobility navigate and interact with websites hands-free.</p>
+      </div>
+      <div class="card">
+        <h3>🎮 Gaming</h3>
+        <p>Add innovative eye-controlled interfaces to browser-based games.</p>
+      </div>
+      <div class="card">
+        <h3>📊 User Research</h3>
+        <p>Understand how users interact with your content through eye tracking data.</p>
+      </div>
+      <div class="card">
+        <h3>🏥 Medical Applications</h3>
+        <p>Assist patients in communication and rehabilitation through eye-based control.</p>
+      </div>
+      <div class="card">
+        <h3>📖 Reading Apps</h3>
+        <p>Auto-scroll documents as users read, improving the reading experience.</p>
+      </div>
+      <div class="card">
+        <h3>🎨 Creative Projects</h3>
+        <p>Build unique interactive experiences controlled by eye movement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- API Section -->
+  <section class="section">
+    <h2>JavaScript API</h2>
+    <p style="text-align: center; margin-bottom: 40px;">Control everything programmatically:</p>
+    
+    <div class="code-block">
+<code>// Start tracking
+window.EyeTrackingToolkit.start();
+
+// Stop tracking
+window.EyeTrackingToolkit.stop();
+
+// Update settings
+window.EyeTrackingToolkit.updateDwellTime(3); // 3 seconds
+window.EyeTrackingToolkit.updateScrollZone(150); // 150px
+window.EyeTrackingToolkit.updateScrollSpeed(30);
+
+// Access config
+console.log(window.EyeTrackingToolkit.config);</code>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <h3>Ready to Add Eye Tracking to Your Website?</h3>
+    <p style="margin: 20px 0;">Download the toolkit and start in minutes!</p>
+    <a href="eye-tracking-toolkit.js" class="button" download>Download Toolkit</a>
+    <a href="TOOLKIT-INTEGRATION-GUIDE.md" class="button secondary">Read Docs</a>
+    <p style="margin-top: 40px; opacity: 0.7;">
+      Eye Tracking Toolkit © 2025 | Free to use for personal and commercial projects
+    </p>
+  </footer>
+
+  <!-- 
+    ============================================
+    EYE TRACKING TOOLKIT - JUST THESE 2 LINES!
+    ============================================
+  -->
+  <script src="https://api.gazerecorder.com/GazeCloudAPI.js"></script>
+  <script src="eye-tracking-toolkit.js"></script>
+
+</body>
+</html>

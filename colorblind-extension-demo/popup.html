@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Accessibility Controls</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .hint { font-size: 12px; color: #555; margin-left:8px; }
+    #zoomLevel { width: 60px; }
+    body { padding: 12px; font-family: Arial, sans-serif; }
+    input[type=range] { width: 180px; }
+    button { margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h3>Accessibility Controls</h3>
+
+  <button id="startTest">Run Diagnostic Test</button>
+
+  <div style="margin-top:10px;">
+    <label>Contrast</label>
+    <input type="range" id="contrast" min="50" max="200" value="100">
+  </div>
+  <div>
+    <label>Saturation</label>
+    <input type="range" id="saturation" min="50" max="200" value="100">
+  </div>
+  <div>
+    <label>Severity</label>
+    <input type="range" id="severity" min="0" max="100" value="100">
+  </div>
+
+  <div style="margin-top:8px;">
+    <button id="toggleDaltonize">Toggle Daltonization</button>
+    <span class="hint" id="daltonizeState"></span>
+  </div>
+
+  <div style="margin-top:8px;">
+    <button id="toggleZoom">Toggle Selective Zoom</button>
+    <label class="hint">Level:</label>
+    <input type="number" id="zoomLevel" min="1.2" max="3" step="0.1" value="1.6">
+  </div>
+
+  <hr>
+  <h4>Preview Mode</h4>
+  <button id="previewBtn">Show Preview</button>
+  <div id="previewArea" style="display:flex; gap:10px; margin-top:10px;">
+    <canvas id="originalCanvas" width="200" height="200" style="border:1px solid #333"></canvas>
+    <canvas id="daltonizedCanvas" width="200" height="200" style="border:1px solid #333"></canvas>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
